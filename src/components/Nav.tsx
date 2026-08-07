@@ -19,7 +19,7 @@ export default function Nav() {
                        border-b border-line">
         <Link to="/" className="flex items-center gap-2.5 font-display font-bold tracking-wide text-[17px]">
           <span className="w-[26px] h-[26px] rounded overflow-hidden shrink-0 shadow-[0_0_12px_rgba(217,181,106,.35)]">
-            <img src="/cube-logo.jpg" alt="Cubed Digital Labs" className="w-full h-full object-cover" />
+            <img src="/cube-logo-clean.jpg" alt="Cubed Digital Labs" className="w-full h-full object-cover" />
           </span>
           CUBED <span className="text-inkDim font-medium">DIGITAL LABS</span>
         </Link>

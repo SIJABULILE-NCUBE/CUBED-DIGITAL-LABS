@@ -21,11 +21,11 @@ export default function ServiceCard({ service }: { service: Service }) {
         className="text-left w-full bg-panel p-0 overflow-hidden group transition-transform duration-300 hover:-translate-y-1"
       >
         <div
-          className="h-[130px] flex items-center justify-center relative overflow-hidden"
+          className="dock-glass h-[130px] flex items-center justify-center relative overflow-hidden"
           style={{ background: gradients[service.id] }}
         >
-          <ServiceIcon id={service.id} className="w-10 h-10 text-white/70 group-hover:scale-110 group-hover:text-white transition-all duration-300" />
-          <span className="absolute bottom-2 right-3 font-mono text-[9px] tracking-wide text-white/30 uppercase">Image placeholder</span>
+          <ServiceIcon id={service.id} className="w-10 h-10 relative z-[1] text-white/85 group-hover:scale-110 group-hover:text-white transition-all duration-300"
+            style={{ filter: "drop-shadow(0 2px 6px rgba(0,0,0,.4))" }} />
         </div>
         <div className="p-[26px_24px]">
           <h3 className="font-display font-semibold text-[16.5px] mb-2 group-hover:text-gold transition-colors">{service.title}</h3>
@@ -42,10 +42,10 @@ export default function ServiceCard({ service }: { service: Service }) {
       {open && (
         <Modal onClose={() => setOpen(false)}>
           <div
-            className="h-[100px] -mx-8 -mt-8 md:-mx-9 md:-mt-9 mb-6 flex items-center justify-center rounded-t-2xl"
+            className="dock-glass h-[100px] -mx-8 -mt-8 md:-mx-9 md:-mt-9 mb-6 flex items-center justify-center rounded-t-2xl"
             style={{ background: gradients[service.id] }}
           >
-            <ServiceIcon id={service.id} className="w-9 h-9 text-white/80" />
+            <ServiceIcon id={service.id} className="w-9 h-9 relative z-[1] text-white/90" />
           </div>
           <h3 className="font-display font-semibold text-2xl mb-3">{service.title}</h3>
           <p className="text-inkDim text-[14.5px] leading-relaxed mb-5">{service.description}</p>

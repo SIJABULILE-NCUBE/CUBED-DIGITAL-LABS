@@ -1,5 +1,7 @@
-export default function ServiceIcon({ id, className }: { id: string; className?: string }) {
-  const common = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.6, className };
+import type { CSSProperties } from "react";
+
+export default function ServiceIcon({ id, className, style }: { id: string; className?: string; style?: CSSProperties }) {
+  const common = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.6, className, style };
 
   switch (id) {
     case "full-stack":

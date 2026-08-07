@@ -77,13 +77,13 @@ export default function CodeRain() {
           c.next = now + 2200 + Math.random() * 3200;
         }
         const fade = 1 - Math.min(1, Math.abs(c.y / H - 0.5) * 1.05);
-        const alpha = 0.14 + fade * 0.30;
+        const alpha = 0.16 + fade * 0.34;
         ctx.fillStyle = c.blueTint
-          ? `rgba(59,130,246,${alpha})`
-          : `rgba(148,163,184,${alpha * 0.8})`;
+          ? `rgba(56,140,255,${alpha})`
+          : `rgba(148,163,184,${alpha * 0.85})`;
         if (c.blueTint) {
-          ctx.shadowColor = "rgba(37,99,235,0.65)";
-          ctx.shadowBlur = fade > 0.5 ? 10 : 5;
+          ctx.shadowColor = "rgba(37,99,235,0.75)";
+          ctx.shadowBlur = fade > 0.5 ? 12 : 6;
         } else {
           ctx.shadowBlur = 0;
         }
