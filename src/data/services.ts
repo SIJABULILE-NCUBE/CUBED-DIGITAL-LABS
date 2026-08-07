@@ -6,6 +6,7 @@ export interface Service {
   description: string;
   tag: "core" | "new";
   icon: string; // SVG path content
+  details: string[];
 }
 
 export const services: Service[] = [
@@ -15,9 +16,14 @@ export const services: Service[] = [
     shortLabel: "Full Stack",
     title: "Full Stack Engineering",
     description:
-      "Custom websites and web apps — React and TypeScript front ends connected to real databases and APIs, not a drag-and-drop template.",
+      "Custom websites and web apps: React and TypeScript front ends connected to real databases and APIs, not a drag-and-drop template.",
     tag: "core",
     icon: "M4 6h16v12H4z M8 10l-2 2 2 2M16 10l2 2-2 2",
+    details: [
+      "A front end built in React and TypeScript, not a page builder, so it can grow with your business instead of hitting a wall.",
+      "A real backend and database behind it when your site needs to do more than display information.",
+      "Clean, documented code, so any future developer (including a future hire of yours) can pick it up without guessing.",
+    ],
   },
   {
     id: "cloud",
@@ -28,6 +34,11 @@ export const services: Service[] = [
       "Hosting setup, deployment pipelines, domain and DNS configuration, and performance optimisation.",
     tag: "core",
     icon: "M6 18a4 4 0 010-8 5 5 0 019.6-1.5A4.5 4.5 0 0118.5 18H6z",
+    details: [
+      "Hosting and deployment configured properly the first time, so your site doesn't slow down as traffic grows.",
+      "Domain and DNS setup handled end to end, including connecting your own registered domain.",
+      "Performance checked before launch, not left for visitors to discover.",
+    ],
   },
   {
     id: "ai",
@@ -38,7 +49,11 @@ export const services: Service[] = [
       "Chatbots, content or workflow automation, and AI features embedded directly into your site.",
     tag: "new",
     icon: "M12 2v3M12 19v3M2 12h3M19 12h3",
-    // rect handled separately in icon component for this one
+    details: [
+      "AI features chosen because they solve a real problem for your visitors or your team, not added for the sake of it.",
+      "Chat and enquiry assistants that can answer common questions or capture leads outside business hours.",
+      "Workflow automation for repetitive tasks, so time gets spent on the work only a person can do.",
+    ],
   },
   {
     id: "staffing",
@@ -46,9 +61,14 @@ export const services: Service[] = [
     shortLabel: "Digital Staffing",
     title: "Digital Staffing",
     description:
-      "Ongoing developer support retained by you — a builder on call rather than a one-off vendor.",
+      "Ongoing developer support retained by you, a builder on call rather than a one-off vendor.",
     tag: "core",
     icon: "M3 20c0-3 3-5 6-5s6 2 6 5M14 15c2 0 5 1.4 5 5",
+    details: [
+      "A developer you can call on for changes, new features, or fixes, without starting a new vendor search each time.",
+      "Priced monthly or by day rate, depending on how much ongoing support your business needs.",
+      "Useful for businesses that have outgrown a once-off build but aren't ready for a full-time hire.",
+    ],
   },
   {
     id: "secure",
@@ -56,9 +76,14 @@ export const services: Service[] = [
     shortLabel: "Secure by Design",
     title: "Secure by Design",
     description:
-      "Security-conscious development practices applied to every build, with deeper specialist review planned as the studio grows.",
+      "Security-conscious development practices applied to every build, with deeper specialist review planned as the lab grows.",
     tag: "core",
     icon: "M12 2l7 3v6c0 5-3 8-7 11-4-3-7-6-7-11V5z",
+    details: [
+      "A documented security checklist applied before every launch, covering the common ways small business sites get compromised.",
+      "POPIA-aware handling of any customer data your site collects, treated as standard rather than an add-on.",
+      "Deeper, specialist-led security review planned as a formal service line as the lab grows.",
+    ],
   },
 ];
 
@@ -71,7 +96,7 @@ export const addOns = [
   {
     title: "Maintenance retainers",
     description:
-      "A monthly fee covering updates, backups, and uptime monitoring — so nothing breaks quietly.",
+      "A monthly fee covering updates, backups, and uptime monitoring, so nothing breaks quietly.",
   },
   {
     title: "Site migrations & speed audits",

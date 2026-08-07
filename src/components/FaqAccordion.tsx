@@ -9,7 +9,7 @@ function FaqItem({ entry, open, onToggle }: { entry: FaqEntry; open: boolean; on
   const answerRef = useRef<HTMLDivElement>(null);
 
   return (
-    <div className="glass-panel-item bg-panel backdrop-blur-[14px]">
+    <div className="glass-panel-item bg-panel backdrop-blur-sm">
       <button
         onClick={onToggle}
         className="w-full text-left bg-transparent border-none text-ink font-display font-semibold text-[15px]

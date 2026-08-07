@@ -23,20 +23,20 @@ export default function About() {
   return (
     <Layout>
       <PageHero
-        eyebrow="about the studio"
+        eyebrow="about the lab"
         title="Why Cubed"
-        description="Technology treated with the same rigour as any other business risk — understood properly, tested properly, and built to last."
+        description="Technology treated with the same rigour as any other business risk: understood properly, tested properly, and built to last."
       />
 
       <section className="px-5 pb-24 max-w-[640px] mx-auto text-center">
         <p className="text-inkDim text-base leading-[1.75] mb-4">
-          Cubed Digital Labs is a Krugersdorp-based full-stack development studio. It was founded on a simple observation: most small businesses either overpay for a corporate agency they don't need, or underpay for a template site that can't grow with them. Cubed sits deliberately in between — real engineering, without the overhead.
+          Cubed Digital Labs is a Krugersdorp-based full-stack development lab. It was founded on a simple observation: most small businesses either overpay for a corporate agency they don't need, or underpay for a template site that can't grow with them. Cubed sits deliberately in between: real engineering, without the overhead.
         </p>
         <p className="text-inkDim text-base leading-[1.75] mb-4">
           That approach is shaped by a career that started outside of software entirely. Years spent in financial services and credit risk, plus a qualification in Forensic and Investigative Auditing, built a habit of asking "what could go wrong here, and how would we know?" before asking "how do we build this?" That question gets asked on every project, technical or not.
         </p>
         <p className="text-inkDim text-base leading-[1.75]">
-          Cubed is currently a solo, founder-led studio. That's a deliberate choice for now — it means every client works directly with the person actually writing the code, not a rotating account team.
+          Cubed is currently a solo, founder-led lab. That's a deliberate choice for now. It means every client works directly with the person actually writing the code, not a rotating account team.
         </p>
       </section>
 
@@ -48,7 +48,7 @@ export default function About() {
           <h2 className="font-display font-semibold text-[clamp(24px,3.2vw,36px)]">What guides the work</h2>
         </div>
         <p className="max-w-[640px] mx-auto text-center text-inkDim text-[15.5px] leading-[1.7] mb-10">
-          To give small and growing businesses access to the same standard of engineering, security, and strategic thinking usually reserved for large corporate digital teams — delivered personally, transparently, and at a fair price.
+          To give small and growing businesses access to the same standard of engineering, security, and strategic thinking usually reserved for large corporate digital teams, delivered personally, transparently, and at a fair price.
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-[900px] mx-auto">
           {values.map((v) => (
@@ -69,7 +69,7 @@ export default function About() {
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[18px] max-w-[1120px] mx-auto">
           {steps.map((s) => (
-            <div key={s.i} className="border border-line rounded-xl p-6 bg-panel backdrop-blur-[14px] shadow-[inset_0_1px_0_rgba(255,255,255,.05)]">
+            <div key={s.i} className="border border-line rounded-xl p-6 bg-panel backdrop-blur-sm shadow-[inset_0_1px_0_rgba(255,255,255,.05)]">
               <span className="font-mono text-gold text-xs tracking-wide block mb-2.5">{s.i}</span>
               <h4 className="font-display font-semibold text-[15.5px] mb-1.5">{s.h}</h4>
               <p className="text-[13px] text-inkDim leading-relaxed">{s.d}</p>

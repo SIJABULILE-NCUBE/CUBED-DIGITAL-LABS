@@ -16,7 +16,7 @@ const projects: Project[] = [
     statusLabel: "Live",
     title: "House of Laundry",
     description:
-      "A full e-commerce build for a real laundry business — seven pages, cart functionality, custom themed animations, and dark mode, taken from client brief through to deployment.",
+      "A full e-commerce build for a real laundry business: seven pages, cart functionality, custom themed animations, and dark mode, taken from client brief through to deployment.",
     stack: "React · Tailwind CSS · Netlify",
     link: "https://house-of-laundry.netlify.app",
   },
@@ -25,7 +25,7 @@ const projects: Project[] = [
     statusLabel: "Portfolio project",
     title: "CreditWise AI",
     description:
-      'A personal finance web app with a distinctive "ledger" visual identity — built to bring a credit-risk background directly into a working product.',
+      'A personal finance web app with a distinctive "ledger" visual identity, built to bring a credit-risk background directly into a working product.',
     stack: "React 19 · TypeScript · Vite",
   },
   {
@@ -33,7 +33,7 @@ const projects: Project[] = [
     statusLabel: "Capstone project",
     title: "Neighbourloan",
     description:
-      "A neighbourhood tool-lending marketplace with a built-in Trust Score system — a founder-track capstone that weaves risk-scoring logic into the product itself.",
+      "A neighbourhood tool-lending marketplace with a built-in Trust Score system, a founder-track capstone that weaves risk-scoring logic into the product itself.",
     stack: "React · TypeScript · Vite",
   },
   {
@@ -73,13 +73,13 @@ export default function Work() {
       <PageHero
         eyebrow="selected work"
         title="What's been built so far"
-        description="Cubed Digital Labs is a young studio — here's the real work behind it, shown honestly rather than padded out."
+        description="Cubed Digital Labs is a young lab. Here's the real work behind it, shown honestly rather than padded out."
       />
 
       <section className="px-5 pb-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-[1120px] mx-auto">
           {projects.map((p) => (
-            <div key={p.title} className="border border-line rounded-2xl bg-panel backdrop-blur-[14px] p-7 shadow-[0_8px_24px_rgba(0,0,0,.3),inset_0_1px_0_rgba(255,255,255,.05)]">
+            <div key={p.title} className="border border-line rounded-2xl bg-panel backdrop-blur-sm p-7 shadow-[0_8px_24px_rgba(0,0,0,.3),inset_0_1px_0_rgba(255,255,255,.05)]">
               <span className={`inline-block font-mono text-[10px] tracking-wide uppercase px-2.5 py-1 rounded-full mb-4 ${statusStyles[p.status]}`}>
                 {p.statusLabel}
               </span>
@@ -96,7 +96,7 @@ export default function Work() {
         </div>
 
         <p className="max-w-[720px] mx-auto mt-11 text-center text-sm text-inkDim leading-[1.7] border-t border-line pt-8">
-          Cubed Digital Labs hasn't worked with dozens of companies yet — and would rather say that plainly than pad this page with reviews that don't exist. What's here is real: a live deployed client site, working products built from scratch, and active projects in progress. If you want to be one of the first client case studies on this page, that's exactly what "Start a project" is for.
+          Cubed Digital Labs hasn't worked with dozens of companies yet, and would rather say that plainly than pad this page with reviews that don't exist. What's here is real: a live deployed client site, working products built from scratch, and active projects in progress. If you want to be one of the first client case studies on this page, that's exactly what "Start a project" is for.
         </p>
       </section>
     </Layout>

@@ -6,8 +6,8 @@
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
-  background: #05070c;
-  color: #eef1f5;
+  background: #0B1020;
+  color: #F8FAFC;
   font-family: 'Inter', sans-serif;
   overflow-x: hidden;
 }
@@ -21,21 +21,21 @@ a { color: inherit; }
 }
 
 .glass-panel {
-  background: linear-gradient(160deg, rgba(255,255,255,.06), rgba(255,255,255,.015) 60%, rgba(91,157,255,.04));
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  background: linear-gradient(160deg, rgba(16,20,30,.96), rgba(12,15,23,.97));
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   border: 1px solid rgba(255,255,255,.10);
-  box-shadow: 0 8px 32px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.06), 0 0 40px rgba(91,157,255,.05);
+  box-shadow: 0 8px 32px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.05), 0 0 40px rgba(37,99,235,.10);
 }
 
 .text-gradient-silver {
-  background: linear-gradient(180deg, #ffffff 0%, #a9b0bc 100%);
+  background: linear-gradient(180deg, #ffffff 0%, #B8C4E0 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 .text-gradient-gold {
-  background: linear-gradient(120deg, #d9b56a, #f3dba0);
+  background: linear-gradient(120deg, #2563EB, #8B5CF6);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -44,28 +44,36 @@ a { color: inherit; }
 .bg-glow {
   position: fixed; inset: 0; z-index: 1; pointer-events: none;
   background:
-    radial-gradient(ellipse 1000px 600px at 18% 0%, rgba(91,157,255,.14), transparent 60%),
-    radial-gradient(ellipse 800px 550px at 88% 10%, rgba(91,157,255,.10), transparent 60%),
-    radial-gradient(ellipse 700px 500px at 50% 100%, rgba(217,181,106,.06), transparent 60%),
-    radial-gradient(ellipse 1300px 800px at 50% 45%, rgba(5,7,12,.5), #05070c 78%);
+    radial-gradient(ellipse 1000px 600px at 18% 0%, rgba(37,99,235,.22), transparent 60%),
+    radial-gradient(ellipse 800px 550px at 88% 10%, rgba(6,182,212,.14), transparent 60%),
+    radial-gradient(ellipse 700px 500px at 50% 100%, rgba(139,92,246,.10), transparent 60%),
+    radial-gradient(ellipse 1300px 800px at 50% 45%, rgba(11,16,32,.4), #0B1020 78%);
 }
 .grain {
   position: fixed; inset: 0; pointer-events: none; z-index: 2; opacity: .035;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-#codeRain { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .55; }
+#codeRain { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .75; }
 
 .cube-scene { transform-style: preserve-3d; }
 .cube-face {
-  position: absolute; border: 1.4px solid rgba(214,219,226,.7);
-  background: linear-gradient(155deg, rgba(255,255,255,.12), rgba(91,157,255,.05) 55%, rgba(217,181,106,.04));
-  box-shadow: inset 0 0 18px rgba(91,157,255,.10), inset 0 0 2px rgba(255,255,255,.2);
+  position: absolute; border: 2px solid rgba(59,130,246,.85);
+  background: linear-gradient(155deg, rgba(59,130,246,.10), rgba(6,182,212,.05) 55%, rgba(255,255,255,.04));
+  box-shadow:
+    0 0 6px 1px rgba(37,99,235,.5),
+    0 0 16px 3px rgba(6,182,212,.25),
+    inset 0 0 22px rgba(37,99,235,.16),
+    inset 0 0 3px rgba(255,255,255,.25);
   backdrop-filter: blur(2px);
   display: flex; align-items: center; justify-content: center; overflow: hidden;
 }
 .face-code {
-  font-family: 'JetBrains Mono', monospace; font-size: 7px; line-height: 1.25;
-  color: rgba(214,219,226,.5); white-space: pre; text-align: left; transform: scale(.85); user-select: none;
+  font-family: 'JetBrains Mono', monospace; font-size: 9px; line-height: 1.3;
+  color: rgba(147,197,253,.7); text-shadow: 0 0 4px rgba(59,130,246,.5);
+  white-space: pre; text-align: left; transform: scale(.9); user-select: none;
+}
+@media (min-width: 768px) {
+  .face-code { font-size: 11px; }
 }
 
 .wa-pulse { animation: waPulseKf 2.6s infinite; }

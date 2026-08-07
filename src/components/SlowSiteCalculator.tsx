@@ -15,7 +15,7 @@ export default function SlowSiteCalculator() {
     <div className="max-w-[720px] mx-auto rounded-2xl p-9 glass-panel">
       <h3 className="font-display font-semibold text-xl text-center mb-2">Slow-site revenue calculator</h3>
       <p className="text-center text-inkDim text-[13.5px] mb-7">
-        A rough, illustrative estimate — not a quote — based on a commonly cited industry range for how load-time delays affect conversion.
+        A rough, illustrative estimate, not a quote, based on a commonly cited industry range for how load-time delays affect conversion.
       </p>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
@@ -57,7 +57,7 @@ export default function SlowSiteCalculator() {
         <div className="text-[12.5px] text-inkDim mt-1.5">estimated monthly revenue at risk from a 1-second load delay</div>
       </div>
       <p className="text-[11px] text-silverDim mt-4 text-center leading-relaxed">
-        Illustrative only, based on a widely-cited ~7% conversion impact per second of delay. Your actual numbers depend on your traffic, offer, and audience — happy to run real numbers together.
+        Illustrative only, based on a widely-cited ~7% conversion impact per second of delay. Your actual numbers depend on your traffic, offer, and audience. Happy to run real numbers together.
       </p>
     </div>
   );

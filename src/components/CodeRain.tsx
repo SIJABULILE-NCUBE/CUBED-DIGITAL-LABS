@@ -77,13 +77,13 @@ export default function CodeRain() {
           c.next = now + 2200 + Math.random() * 3200;
         }
         const fade = 1 - Math.min(1, Math.abs(c.y / H - 0.5) * 1.05);
-        const alpha = 0.09 + fade * 0.2;
+        const alpha = 0.14 + fade * 0.30;
         ctx.fillStyle = c.blueTint
-          ? `rgba(120,175,255,${alpha})`
-          : `rgba(214,219,226,${alpha * 0.85})`;
-        if (c.blueTint && fade > 0.55) {
-          ctx.shadowColor = "rgba(91,157,255,0.5)";
-          ctx.shadowBlur = 6;
+          ? `rgba(59,130,246,${alpha})`
+          : `rgba(148,163,184,${alpha * 0.8})`;
+        if (c.blueTint) {
+          ctx.shadowColor = "rgba(37,99,235,0.65)";
+          ctx.shadowBlur = fade > 0.5 ? 10 : 5;
         } else {
           ctx.shadowBlur = 0;
         }
@@ -101,7 +101,7 @@ export default function CodeRain() {
       ctx.font = `${fontSize}px 'JetBrains Mono', monospace`;
       ctx.textAlign = "center";
       cols.forEach((c) => {
-        ctx.fillStyle = c.blueTint ? "rgba(120,175,255,0.16)" : "rgba(214,219,226,0.13)";
+        ctx.fillStyle = c.blueTint ? "rgba(59,130,246,0.18)" : "rgba(148,163,184,0.14)";
         ctx.fillText(c.text, c.x, Math.random() * H);
       });
     }

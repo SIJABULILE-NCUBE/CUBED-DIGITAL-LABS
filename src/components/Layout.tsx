@@ -3,6 +3,7 @@ import Nav from "./Nav";
 import Footer from "./Footer";
 import WhatsAppFab from "./WhatsAppFab";
 import CodeRain from "./CodeRain";
+import TechStack from "./TechStack";
 
 export default function Layout({ children }: { children: ReactNode }) {
   return (
@@ -12,6 +13,7 @@ export default function Layout({ children }: { children: ReactNode }) {
       <div className="grain" />
       <Nav />
       {children}
+      <TechStack />
       <Footer />
       <WhatsAppFab />
     </>
