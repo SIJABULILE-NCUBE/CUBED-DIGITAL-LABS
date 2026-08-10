@@ -41,25 +41,25 @@ export default function BounceCube() {
     function groundPoint(i: number): Point {
       const item = dockRefs.current[i];
       const sr = stage!.getBoundingClientRect();
-      if (!item) return { x: sr.width / 2, y: sr.height * 0.7 };
+      if (!item) return { x: sr.width / 2, y: sr.height * 0.7 - half };
       const ir = item.getBoundingClientRect();
-      return { x: ir.left + ir.width / 2 - sr.left, y: ir.top - sr.top - 12 };
+      const touchOverlap = 10; // cube's bottom edge dips slightly into the icon top — a touch, not a cover
+      return { x: ir.left + ir.width / 2 - sr.left, y: ir.top - sr.top - half + touchOverlap };
     }
 
-    let cur = groundPoint(0);
     let half = getHalf();
+    let cur = groundPoint(0);
     wrap.style.transform = `translate(${cur.x - half}px, ${cur.y - half}px)`;
 
     const easeInOutQuad = (t: number) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
 
     function moveTo(from: Point, to: Point, duration: number, onDone: () => void) {
       const start = performance.now();
-      half = getHalf();
       img!.style.transformOrigin = pivots[hopCount % pivots.length];
       hopCount++;
       const dir = hopCount % 2 === 0 ? 1 : -1;
       const dist = Math.hypot(to.x - from.x, to.y - from.y);
-      const hopHeight = Math.min(70, 26 + dist * 0.22);
+      const hopHeight = Math.min(130, 55 + dist * 0.35);
 
       function frame(now: number) {
         if (cancelled) return;
@@ -71,14 +71,14 @@ export default function BounceCube() {
         const arc = -4 * hopHeight * t * (1 - t);
         const y = yLinear + arc;
         wrap!.style.transform = `translate(${x - half}px, ${y - half}px)`;
-        img!.style.transform = `rotate3d(0.3, 1, 0.2, ${dir * t * 160}deg)`;
+        img!.style.transform = `rotate3d(0.15, 1, 0.08, ${dir * t * 360}deg)`;
 
         const proximity = 1 - Math.min(1, Math.abs(arc) / hopHeight);
-        const shadowMax = half * 1.8;
-        shadow!.style.width = `${shadowMax * (0.4 + proximity * 0.6)}px`;
-        shadow!.style.opacity = `${0.12 + proximity * 0.48}`;
+        const shadowMax = half * 1.7;
+        shadow!.style.width = `${shadowMax * (0.5 + proximity * 0.5)}px`;
+        shadow!.style.opacity = `${0.14 + proximity * 0.4}`;
         shadow!.style.left = `${x}px`;
-        shadow!.style.top = `${to.y}px`;
+        shadow!.style.top = `${to.y + half - 10}px`;
 
         if (t < 1) {
           raf = requestAnimationFrame(frame);
@@ -92,33 +92,30 @@ export default function BounceCube() {
 
     function squashAt(p: Point, cb: () => void) {
       const h = half;
-      wrap!.style.transition = "transform .15s cubic-bezier(.3,0,.6,1)";
-      wrap!.style.transform = `translate(${p.x - h}px, ${p.y - h}px) scale(1.2,0.8)`;
+      wrap!.style.transition = "transform .12s ease-out";
+      wrap!.style.transform = `translate(${p.x - h}px, ${p.y - h}px) scale(1.15,0.86)`;
       timers.push(window.setTimeout(() => {
-        wrap!.style.transition = "transform .13s ease-out";
-        wrap!.style.transform = `translate(${p.x - h}px, ${p.y - h - h * 0.22}px) scale(0.97,1.03)`;
-      }, 150));
-      timers.push(window.setTimeout(() => {
-        wrap!.style.transition = "transform .12s ease-out";
+        wrap!.style.transition = "transform .4s cubic-bezier(.34,1.35,.64,1)";
         wrap!.style.transform = `translate(${p.x - h}px, ${p.y - h}px) scale(1,1)`;
-      }, 280));
+      }, 120));
       timers.push(window.setTimeout(() => {
         wrap!.style.transition = "";
         cb();
-      }, 400));
+      }, 520));
     }
 
     function cycle() {
       if (cancelled) return;
+      half = getHalf();
       const nextIdx = (serviceIdx + 1) % services.length;
       const from = groundPoint(serviceIdx);
       const to = groundPoint(nextIdx);
 
-      moveTo(from, to, 620, () => {
+      moveTo(from, to, 900, () => {
         serviceIdx = nextIdx;
         setActiveIdx(serviceIdx);
         squashAt(to, () => {
-          timers.push(window.setTimeout(cycle, 750));
+          timers.push(window.setTimeout(cycle, 800));
         });
       });
     }
@@ -132,8 +129,8 @@ export default function BounceCube() {
     const onResize = () => {
       clearTimeout(resizeTimer);
       resizeTimer = window.setTimeout(() => {
-        cur = groundPoint(serviceIdx);
         half = getHalf();
+        cur = groundPoint(serviceIdx);
       }, 200);
     };
     window.addEventListener("resize", onResize);
@@ -167,12 +164,10 @@ export default function BounceCube() {
           ref={imgRef}
           className="w-full h-full"
           style={{
-            backgroundImage: "url(/cube-logo-clean.jpg)",
+            backgroundImage: "url(/cube-logo-crushed.jpg)",
             backgroundSize: "cover",
             backgroundPosition: "center",
             mixBlendMode: "screen",
-            WebkitMaskImage: "radial-gradient(circle at center, black 68%, transparent 96%)",
-            maskImage: "radial-gradient(circle at center, black 68%, transparent 96%)",
             filter: "drop-shadow(0 6px 20px rgba(0,0,0,.5)) drop-shadow(0 0 22px rgba(37,99,235,.35))",
           }}
         />
@@ -193,6 +188,9 @@ export default function BounceCube() {
                   active ? "-translate-y-1.5 border-white/40" : "border-white/12"
                 }`}
                 style={{
+                  // the hero dock stays dark-glass in both themes deliberately —
+                  // it's a branded visual centerpiece, not body content, so it keeps
+                  // its own consistent look rather than flattening out in light mode
                   background: active
                     ? `linear-gradient(160deg, rgba(255,255,255,.18), ${a.tint}, rgba(11,16,32,.92))`
                     : `linear-gradient(160deg, rgba(255,255,255,.08), ${a.tint}, rgba(11,16,32,.95))`,

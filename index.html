@@ -9,6 +9,24 @@
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
     <title>Cubed Digital Labs — Full-Stack Web Development, Gauteng</title>
     <meta name="description" content="Full-stack engineering, cloud, and AI-powered web builds for South African businesses. Code today. Build tomorrow. Scale forever." />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('cubed-theme');
+          var resolved;
+          if (stored === 'light' || stored === 'dark') {
+            resolved = stored;
+          } else if (stored === 'system') {
+            resolved = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+          } else {
+            resolved = 'dark'; // no stored preference yet — this site defaults to dark
+          }
+          document.documentElement.classList.add(resolved);
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

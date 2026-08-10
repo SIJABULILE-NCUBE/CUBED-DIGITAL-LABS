@@ -1,18 +1,20 @@
 import { useState } from "react";
 import ServiceIcon from "./ServiceIcon";
+import ServiceMockup from "./ServiceMockup";
 import Modal from "./Modal";
 import type { Service } from "../data/services";
 
-const gradients: Record<string, string> = {
-  "full-stack": "linear-gradient(140deg, rgba(37,99,235,.35), rgba(17,24,39,1) 70%)",
-  cloud: "linear-gradient(140deg, rgba(37,99,235,.25), rgba(6,182,212,.20), rgba(17,24,39,1) 75%)",
-  ai: "linear-gradient(140deg, rgba(139,92,246,.35), rgba(17,24,39,1) 70%)",
-  staffing: "linear-gradient(140deg, rgba(6,182,212,.28), rgba(17,24,39,1) 70%)",
-  secure: "linear-gradient(140deg, rgba(37,99,235,.28), rgba(139,92,246,.15), rgba(17,24,39,1) 75%)",
+const accentColors: Record<string, string> = {
+  "full-stack": "#2563EB",
+  cloud: "#06B6D4",
+  ai: "#8B5CF6",
+  staffing: "#06B6D4",
+  secure: "#2563EB",
 };
 
 export default function ServiceCard({ service }: { service: Service }) {
   const [open, setOpen] = useState(false);
+  const accent = accentColors[service.id];
 
   return (
     <>
@@ -20,12 +22,11 @@ export default function ServiceCard({ service }: { service: Service }) {
         onClick={() => setOpen(true)}
         className="text-left w-full bg-panel p-0 overflow-hidden group transition-transform duration-300 hover:-translate-y-1"
       >
-        <div
-          className="dock-glass h-[130px] flex items-center justify-center relative overflow-hidden"
-          style={{ background: gradients[service.id] }}
-        >
-          <ServiceIcon id={service.id} className="w-10 h-10 relative z-[1] text-white/85 group-hover:scale-110 group-hover:text-white transition-all duration-300"
-            style={{ filter: "drop-shadow(0 2px 6px rgba(0,0,0,.4))" }} />
+        <div className="dock-glass h-[130px] relative overflow-hidden">
+          <ServiceMockup id={service.id} accent={accent} />
+          <div className="absolute bottom-2 right-3 flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
+            <ServiceIcon id={service.id} className="w-4 h-4" style={{ color: accent }} />
+          </div>
         </div>
         <div className="p-[26px_24px]">
           <h3 className="font-display font-semibold text-[16.5px] mb-2 group-hover:text-gold transition-colors">{service.title}</h3>
@@ -41,11 +42,8 @@ export default function ServiceCard({ service }: { service: Service }) {
 
       {open && (
         <Modal onClose={() => setOpen(false)}>
-          <div
-            className="dock-glass h-[100px] -mx-8 -mt-8 md:-mx-9 md:-mt-9 mb-6 flex items-center justify-center rounded-t-2xl"
-            style={{ background: gradients[service.id] }}
-          >
-            <ServiceIcon id={service.id} className="w-9 h-9 relative z-[1] text-white/90" />
+          <div className="dock-glass h-[110px] -mx-8 -mt-8 md:-mx-9 md:-mt-9 mb-6 overflow-hidden rounded-t-2xl">
+            <ServiceMockup id={service.id} accent={accent} />
           </div>
           <h3 className="font-display font-semibold text-2xl mb-3">{service.title}</h3>
           <p className="text-inkDim text-[14.5px] leading-relaxed mb-5">{service.description}</p>

@@ -32,7 +32,7 @@ export default function Home() {
         <BounceCube />
 
         <div className="flex gap-3.5 flex-wrap justify-center mt-6">
-          <Link to="/contact" className="bg-blue text-ink px-6 py-3 rounded font-semibold text-sm">
+          <Link to="/contact" className="bg-blue text-white px-6 py-3 rounded font-semibold text-sm">
             Start a project →
           </Link>
           <Link to="/services" className="border border-line text-ink px-6 py-3 rounded font-semibold text-sm hover:border-silverDim hover:bg-white/[.04]">

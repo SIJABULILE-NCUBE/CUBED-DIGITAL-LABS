@@ -1,21 +1,22 @@
 /** @type {import('tailwindcss').Config} */
 export default {
+  darkMode: "class",
   content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
   theme: {
     extend: {
       colors: {
-        bg: "#0B1020",
-        panel: "rgba(17,24,39,.94)",
-        line: "rgba(255,255,255,.08)",
+        bg: "var(--c-bg)",
+        panel: "var(--c-panel)",
+        line: "var(--c-line)",
         silver: "#2563EB",
-        silverDim: "#64748B",
+        silverDim: "var(--c-silver-dim)",
         gold: "#06B6D4",
         cyan: "#06B6D4",
         purple: "#8B5CF6",
         blue: "#2563EB",
         blueDim: "#1E3A8A",
-        ink: "#F8FAFC",
-        inkDim: "#94A3B8",
+        ink: "var(--c-ink)",
+        inkDim: "var(--c-ink-dim)",
         whatsapp: "#25D366",
         brandGold: "#d9b56a",
       },

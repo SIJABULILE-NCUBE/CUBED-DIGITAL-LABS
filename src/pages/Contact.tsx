@@ -15,7 +15,7 @@ export default function Contact() {
           <h3 className="font-display font-semibold text-[clamp(22px,3vw,30px)] mb-3">Reach out directly</h3>
           <p className="text-inkDim text-[15px] mb-7">No forms, no waiting on a reply days later. Call or message and hear back personally.</p>
           <div className="flex gap-3.5 flex-wrap justify-center">
-            <a href="tel:+27743314940" className="bg-blue text-ink px-6 py-3 rounded font-semibold text-sm">Call now</a>
+            <a href="tel:+27743314940" className="bg-blue text-white px-6 py-3 rounded font-semibold text-sm">Call now</a>
             <a
               href="https://wa.me/27743314940"
               target="_blank"

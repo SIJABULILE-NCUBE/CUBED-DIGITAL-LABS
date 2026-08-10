@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { useTheme } from "../context/ThemeContext";
 
 const glyphs = "01{}<>/=+;()[]#*.:_-%$".split("");
 const snippets = [
@@ -31,6 +32,9 @@ function pick(): string {
 
 export default function CodeRain() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const { resolvedTheme } = useTheme();
+  const themeRef = useRef(resolvedTheme);
+  themeRef.current = resolvedTheme;
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -77,11 +81,12 @@ export default function CodeRain() {
           c.next = now + 2200 + Math.random() * 3200;
         }
         const fade = 1 - Math.min(1, Math.abs(c.y / H - 0.5) * 1.05);
-        const alpha = 0.16 + fade * 0.34;
+        const isLight = themeRef.current === "light";
+        const alpha = (0.16 + fade * 0.34) * (isLight ? (c.blueTint ? 0.85 : 0.65) : 1);
         ctx.fillStyle = c.blueTint
-          ? `rgba(56,140,255,${alpha})`
-          : `rgba(148,163,184,${alpha * 0.85})`;
-        if (c.blueTint) {
+          ? (isLight ? `rgba(29,78,216,${alpha})` : `rgba(56,140,255,${alpha})`)
+          : (isLight ? `rgba(71,85,105,${alpha * 0.85})` : `rgba(148,163,184,${alpha * 0.85})`);
+        if (c.blueTint && !isLight) {
           ctx.shadowColor = "rgba(37,99,235,0.75)";
           ctx.shadowBlur = fade > 0.5 ? 12 : 6;
         } else {
@@ -100,8 +105,11 @@ export default function CodeRain() {
     } else {
       ctx.font = `${fontSize}px 'JetBrains Mono', monospace`;
       ctx.textAlign = "center";
+      const isLight = themeRef.current === "light";
       cols.forEach((c) => {
-        ctx.fillStyle = c.blueTint ? "rgba(59,130,246,0.18)" : "rgba(148,163,184,0.14)";
+        ctx.fillStyle = c.blueTint
+          ? (isLight ? "rgba(29,78,216,0.22)" : "rgba(59,130,246,0.18)")
+          : (isLight ? "rgba(71,85,105,0.14)" : "rgba(148,163,184,0.14)");
         ctx.fillText(c.text, c.x, Math.random() * H);
       });
     }
