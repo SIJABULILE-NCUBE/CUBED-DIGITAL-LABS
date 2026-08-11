@@ -10,8 +10,8 @@ export default function Services() {
     <Layout>
       <PageHero
         eyebrow="what we do"
-        title="Five disciplines. One lab."
-        description="Every engagement draws from the same five pillars. Pick one, or combine them into a full build."
+        title="Six disciplines. One lab."
+        description="Every engagement draws from the same six pillars. Pick one, or combine them into a full build."
       />
 
       <section className="px-5 pb-24">

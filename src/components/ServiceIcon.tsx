@@ -38,6 +38,14 @@ export default function ServiceIcon({ id, className, style }: { id: string; clas
           <path d="M12 2l7 3v6c0 5-3 8-7 11-4-3-7-6-7-11V5z" />
         </svg>
       );
+    case "ecommerce":
+      return (
+        <svg {...common}>
+          <path d="M4 5h2l2.2 9.5a1.5 1.5 0 001.5 1.2h7.4a1.5 1.5 0 001.5-1.2L20 8H7" />
+          <circle cx="10" cy="19" r="1.3" />
+          <circle cx="17.5" cy="19" r="1.3" />
+        </svg>
+      );
     default:
       return null;
   }

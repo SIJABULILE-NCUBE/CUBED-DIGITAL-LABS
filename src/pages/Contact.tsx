@@ -24,20 +24,35 @@ export default function Contact() {
             >
               WhatsApp
             </a>
+            <a
+              href="mailto:info@cubeddigital.co.za"
+              className="border border-line text-ink px-6 py-3 rounded font-semibold text-sm hover:border-silverDim hover:bg-white/[.04]"
+            >
+              Email us
+            </a>
           </div>
           <div className="font-mono text-sm text-inkDim mt-5 tracking-wide">074 331 4940</div>
+          <div className="font-mono text-sm text-inkDim mt-1.5 tracking-wide">info@cubeddigital.co.za</div>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-[800px] mx-auto mt-10">
           <div className="border border-line rounded-[10px] p-[18px] text-center bg-panel backdrop-blur-sm">
             <div className="font-mono text-[11px] text-silverDim uppercase tracking-wide mb-1.5">Based in</div>
             <a
-              href="https://www.google.com/maps/search/?api=1&query=Krugersdorp%2C+South+Africa"
+              href="https://www.google.com/maps/search/?api=1&query=Wilrogate%2C+Krugersdorp%2C+Gauteng%2C+South+Africa"
               target="_blank"
               rel="noopener noreferrer"
               className="text-sm text-ink font-semibold hover:text-gold inline-flex items-center gap-1.5"
             >
-              Krugersdorp, South Africa
+              Wilrogate, Krugersdorp
+            </a>
+            <a
+              href="https://www.google.com/maps/dir/?api=1&destination=Wilrogate%2C+Krugersdorp%2C+Gauteng%2C+South+Africa"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block mt-2 text-[12px] text-gold font-semibold hover:underline"
+            >
+              Get directions
             </a>
           </div>
           <div className="border border-line rounded-[10px] p-[18px] text-center bg-panel backdrop-blur-sm">

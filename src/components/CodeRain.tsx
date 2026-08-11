@@ -1,18 +1,27 @@
 import { useEffect, useRef } from "react";
-import { useTheme } from "../context/ThemeContext";
 
 const glyphs = "01{}<>/=+;()[]#*.:_-%$".split("");
 const snippets = [
   "const", "let", "var", "=>", "async", "await", "function", "return", "import", "export", "default",
-  "fetch(", "POST", "GET", "PUT", "DELETE", "try", "catch", "finally", "null", "true", "false", "undefined",
-  "API", "REST", "GraphQL", "JSON", "props", "useState", "useEffect", "useContext", "render()", "component",
-  "<div>", "</div>", "<App/>", "className", "interface", "type", "extends", "implements",
-  "SELECT", "INSERT", "UPDATE", "WHERE", "JOIN", "FROM", "INDEX", "schema", "migration",
-  "git commit", "git push", "npm run", "yarn add", "build", "deploy", "CI/CD", "docker",
-  "status:200", "status:404", "status:500", "token", "auth", "JWT", "OAuth", "POPIA", "encrypt",
-  "SSL", "HTTPS", "firewall", "endpoint", "webhook", "cache", "cloud", "server", "cluster", "container",
-  "AI", "LLM", "model.predict", "train()", "embedding", "vector", "dataset", "neural",
-  "React", "TypeScript", "Node.js", "Python", "SQL", "Supabase", "Vite", "Tailwind", "AWS", "Azure",
+  "fetch(", "POST", "GET", "PUT", "PATCH", "DELETE", "try", "catch", "finally", "throw", "null", "true", "false", "undefined",
+  "API", "REST", "GraphQL", "JSON", "XML", "YAML", "props", "state", "useState", "useEffect", "useMemo", "useRef",
+  "useContext", "useReducer", "render()", "component", "hook", "context", "reducer", "dispatch",
+  "<div>", "</div>", "<App/>", "<main>", "<form>", "className", "onClick", "onChange", "href", "src",
+  "interface", "type", "enum", "extends", "implements", "generic", "readonly", "Partial<T>", "Record<K,V>",
+  "SELECT", "INSERT", "UPDATE", "DELETE", "WHERE", "JOIN", "GROUP BY", "ORDER BY", "FROM", "INDEX",
+  "schema", "migration", "query", "mutation", "transaction", "rollback", "primary key", "foreign key",
+  "git commit", "git push", "git pull", "git merge", "git rebase", "branch", "npm run", "npm install",
+  "yarn add", "pnpm", "build", "deploy", "rollout", "CI/CD", "pipeline", "docker", "kubernetes", "container",
+  "status:200", "status:201", "status:301", "status:404", "status:500", "token", "auth", "JWT", "OAuth",
+  "session", "cookie", "encrypt", "hash", "bcrypt", "SSL", "TLS", "HTTPS", "firewall", "POPIA", "GDPR",
+  "endpoint", "webhook", "middleware", "cache", "redis", "queue", "cron", "cloud", "server", "serverless",
+  "cluster", "load balancer", "CDN", "DNS", "uptime", "latency", "throughput", "scale", "replica",
+  "AI", "LLM", "prompt", "model.predict", "train()", "embedding", "vector", "dataset", "neural", "inference",
+  "fine-tune", "chatbot", "automation", "agent", "RAG",
+  "React", "TypeScript", "JavaScript", "Node.js", "Next.js", "Python", "SQL", "PostgreSQL", "Supabase",
+  "Vite", "Tailwind", "AWS", "Azure", "Netlify", "Vercel", "Git", "GitHub", "REST",
+  "responsive", "accessible", "a11y", "SEO", "lighthouse", "bundle", "lazy load", "hydrate",
+  "test()", "expect()", "assert", "mock", "coverage", "debug", "refactor", "lint", "format",
 ];
 
 interface Column {
@@ -22,6 +31,7 @@ interface Column {
   next: number;
   text: string;
   blueTint: boolean;
+  phase: number;
 }
 
 function pick(): string {
@@ -32,9 +42,6 @@ function pick(): string {
 
 export default function CodeRain() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const { resolvedTheme } = useTheme();
-  const themeRef = useRef(resolvedTheme);
-  themeRef.current = resolvedTheme;
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -59,7 +66,8 @@ export default function CodeRain() {
         speed: 0.3 + Math.random() * 0.5,
         next: performance.now() + Math.random() * 4000,
         text: pick(),
-        blueTint: Math.random() < 0.55,
+        blueTint: Math.random() < 0.62,
+        phase: Math.random() * Math.PI * 2,
       }));
     }
 
@@ -74,23 +82,25 @@ export default function CodeRain() {
         if (c.y > H + 40) {
           c.y = -40;
           c.text = pick();
-          c.blueTint = Math.random() < 0.55;
+          c.blueTint = Math.random() < 0.62;
         }
         if (now > c.next) {
           c.text = pick();
           c.next = now + 2200 + Math.random() * 3200;
         }
         const fade = 1 - Math.min(1, Math.abs(c.y / H - 0.5) * 1.05);
-        const isLight = themeRef.current === "light";
-        const alpha = (0.16 + fade * 0.34) * (isLight ? (c.blueTint ? 0.85 : 0.65) : 1);
+        // each column pulses on its own cycle so words visibly light up as they fall
+        const pulse = 0.72 + 0.28 * Math.sin(now / 900 + c.phase);
+        const alpha = (0.34 + fade * 0.5) * pulse;
         ctx.fillStyle = c.blueTint
-          ? (isLight ? `rgba(29,78,216,${alpha})` : `rgba(56,140,255,${alpha})`)
-          : (isLight ? `rgba(71,85,105,${alpha * 0.85})` : `rgba(148,163,184,${alpha * 0.85})`);
-        if (c.blueTint && !isLight) {
-          ctx.shadowColor = "rgba(37,99,235,0.75)";
-          ctx.shadowBlur = fade > 0.5 ? 12 : 6;
+          ? `rgba(125,185,255,${alpha})`
+          : `rgba(205,218,236,${alpha * 0.82})`;
+        if (c.blueTint) {
+          ctx.shadowColor = "rgba(96,165,250,1)";
+          ctx.shadowBlur = 10 + fade * 12;
         } else {
-          ctx.shadowBlur = 0;
+          ctx.shadowColor = "rgba(190,205,225,0.55)";
+          ctx.shadowBlur = 5;
         }
         ctx.fillText(c.text, c.x, c.y);
       });
@@ -105,11 +115,8 @@ export default function CodeRain() {
     } else {
       ctx.font = `${fontSize}px 'JetBrains Mono', monospace`;
       ctx.textAlign = "center";
-      const isLight = themeRef.current === "light";
       cols.forEach((c) => {
-        ctx.fillStyle = c.blueTint
-          ? (isLight ? "rgba(29,78,216,0.22)" : "rgba(59,130,246,0.18)")
-          : (isLight ? "rgba(71,85,105,0.14)" : "rgba(148,163,184,0.14)");
+        ctx.fillStyle = c.blueTint ? "rgba(125,185,255,0.34)" : "rgba(205,218,236,0.24)";
         ctx.fillText(c.text, c.x, Math.random() * H);
       });
     }

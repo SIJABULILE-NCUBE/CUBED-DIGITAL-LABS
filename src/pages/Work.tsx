@@ -39,14 +39,6 @@ const projects: Project[] = [
   {
     status: "progress",
     statusLabel: "In progress",
-    title: "E-commerce build",
-    description:
-      "A multi-currency online store currently in development for a retail client, with backend and CMS decisions being scoped against the client's actual workflow.",
-    stack: "React · TypeScript",
-  },
-  {
-    status: "progress",
-    statusLabel: "In progress",
     title: "Corporate site with animated intro",
     description: "A business website currently in build, featuring a custom animated hero sequence designed specifically for the brand.",
     stack: "React · Custom animation",
@@ -96,7 +88,7 @@ export default function Work() {
         </div>
 
         <p className="max-w-[720px] mx-auto mt-11 text-center text-sm text-inkDim leading-[1.7] border-t border-line pt-8">
-          Cubed Digital Labs hasn't worked with dozens of companies yet, and would rather say that plainly than pad this page with reviews that don't exist. What's here is real: a live deployed client site, working products built from scratch, and active projects in progress. If you want to be one of the first client case studies on this page, that's exactly what "Start a project" is for.
+          Every project on this page is real and verifiable: a live client site you can open right now, working products built from scratch, and current work in progress. We would rather show you a short honest list than a long invented one. There is room here for your project next.
         </p>
       </section>
     </Layout>

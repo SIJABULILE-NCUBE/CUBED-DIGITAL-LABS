@@ -12,7 +12,6 @@ export default function DailyTip() {
       </div>
       <h3 className="font-display font-semibold text-[clamp(19px,2.4vw,24px)] mb-3.5">{tip.t}</h3>
       <p className="text-inkDim text-[15px] leading-relaxed">{tip.d}</p>
-      <div className="mt-5 font-mono text-[11px] text-silverDim tracking-wide">Updates daily at 06:00 SAST</div>
     </div>
   );
 }

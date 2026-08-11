@@ -18,20 +18,7 @@ html.dark {
   --c-code-blue-alpha-mul: 1;
   --c-code-neutral-alpha-mul: 1;
 }
-html.light {
-  --c-bg: #EEF1F8;
-  --c-panel: rgba(255,255,255,.96);
-  --c-line: rgba(15,23,42,.10);
-  --c-ink: #0B1224;
-  --c-ink-dim: #4A5568;
-  --c-silver-dim: #6B7A94;
-  --c-glow-1: rgba(37,99,235,.12);
-  --c-glow-2: rgba(6,182,212,.08);
-  --c-glow-3: rgba(139,92,246,.07);
-  --c-grain-opacity: .02;
-  --c-code-blue-alpha-mul: .55;
-  --c-code-neutral-alpha-mul: .7;
-}
+
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -65,9 +52,6 @@ section { position: relative; z-index: 3; }
   border: 1px solid var(--c-line);
   box-shadow: 0 8px 32px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.05), 0 0 40px rgba(37,99,235,.08);
 }
-html.light .glass-panel {
-  box-shadow: 0 8px 24px rgba(15,23,42,.08), inset 0 1px 0 rgba(255,255,255,.6), 0 0 30px rgba(37,99,235,.05);
-}
 
 .text-gradient-silver {
   background: linear-gradient(180deg, var(--c-ink) 0%, var(--c-ink-dim) 130%);
@@ -95,7 +79,6 @@ html.light .glass-panel {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 #codeRain { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .75; }
-html.light #codeRain { opacity: .5; }
 
 .cube-scene { transform-style: preserve-3d; }
 .cube-face {
@@ -154,3 +137,26 @@ html.light #codeRain { opacity: .5; }
 }
 
 .faq-answer { max-height: 0; overflow: hidden; transition: max-height .3s ease; }
+
+/* ---------- hero section separation ---------- */
+.hero-section {
+  background:
+    radial-gradient(ellipse 900px 520px at 50% 32%, rgba(120,150,200,.14), transparent 68%),
+    linear-gradient(180deg, rgba(226,232,240,.13) 0%, rgba(203,213,225,.09) 45%, rgba(148,163,184,.05) 100%);
+  backdrop-filter: blur(16px) saturate(115%);
+  -webkit-backdrop-filter: blur(16px) saturate(115%);
+  border-bottom: 1px solid rgba(255,255,255,.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.22),
+    0 24px 60px -30px rgba(0,0,0,.85);
+}
+/* soft glowing seam marking where the hero ends */
+.hero-section::after {
+  content: '';
+  position: absolute;
+  left: 8%; right: 8%; bottom: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(96,165,250,.75), rgba(6,182,212,.55), transparent);
+  box-shadow: 0 0 14px rgba(59,130,246,.55);
+  pointer-events: none;
+}

@@ -5,11 +5,19 @@ import FaqAccordion, { type FaqEntry } from "../components/FaqAccordion";
 const faqs: FaqEntry[] = [
   {
     q: "You don't have client reviews yet, why should I trust you?",
-    a: "Because it's true, and pretending otherwise would be a worse sign than the honesty. Cubed Digital Labs is a newly founded lab. What you can verify instead: a live, deployed client site (see the Work page), real working products built from scratch, and a founder background in financial risk and forensic auditing, a field built entirely on not taking claims at face value. You're welcome to check all of it yourself before deciding anything.",
+    a: "Because it's true, and pretending otherwise would be the bigger warning sign. What you can verify instead: a live, deployed client site you can open right now, working products built from scratch, and active projects in progress. All of it is listed on the Work page. Check it before you decide anything.",
   },
   {
     q: "Are you a freelancer or a company?",
     a: "Cubed Digital Labs is in the process of registering as a private company (Pty Ltd) in South Africa. Until that's finalised, projects are contracted directly and clearly, so you'll always know exactly who you're working with.",
+  },
+  {
+    q: "What exactly can you build?",
+    a: "Six disciplines: full stack engineering, cloud solutions, AI-powered solutions, digital staffing, secure-by-design builds, and e-commerce. Most projects combine two or three of them. The Services page breaks down what each one includes.",
+  },
+  {
+    q: "Can you build me an online store?",
+    a: "Yes. E-commerce is one of the six core disciplines: product catalogues, carts, and checkout flows, with payment integration handled carefully and multi-currency support where you sell across borders.",
   },
   {
     q: "What if I don't know exactly what I need?",
@@ -17,11 +25,15 @@ const faqs: FaqEntry[] = [
   },
   {
     q: "How is pricing worked out?",
-    a: "Fixed-price quotes based on project scope, agreed in writing before work starts, so there are no surprise invoices. Ongoing work (maintenance, digital staffing) is billed monthly.",
+    a: "Fixed-price quotes based on project scope, agreed in writing before work starts, so there are no surprise invoices. Ongoing work such as maintenance and digital staffing is billed monthly.",
   },
   {
     q: "Do you handle hosting and domains too?",
-    a: "Yes, cloud and deployment setup is one of the five core service pillars. You'll always retain ownership of your own domain and hosting accounts.",
+    a: "Yes, cloud and deployment setup is one of the six core disciplines. You'll always retain ownership of your own domain and hosting accounts.",
+  },
+  {
+    q: "What technologies do you build with?",
+    a: "Primarily React, TypeScript, JavaScript, Tailwind CSS, Node.js, Next.js and SQL databases, chosen per project rather than forced on every build. The full stack is listed at the bottom of every page.",
   },
   {
     q: "What about security and data protection?",
@@ -32,11 +44,14 @@ const faqs: FaqEntry[] = [
     a: "Yes, optional monthly retainers cover updates, backups, and uptime monitoring, so the relationship doesn't end at launch.",
   },
   {
+    q: "Where are you based, and do you work remotely?",
+    a: "Wilrogate in Krugersdorp, Gauteng. Projects are delivered remotely across South Africa, and in-person conversations are easy to arrange for clients on the West Rand and greater Johannesburg.",
+  },
+  {
     q: "How do I get started?",
-    a: "Message on WhatsApp or call directly, see the Contact page. A short discovery conversation is the first step for every project.",
+    a: "Call, message on WhatsApp, or email info@cubeddigital.co.za. A short discovery conversation is the first step for every project. Details are on the Contact page.",
   },
 ];
-
 export default function Faq() {
   return (
     <Layout>

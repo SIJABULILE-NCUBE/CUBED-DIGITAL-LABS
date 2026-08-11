@@ -96,9 +96,9 @@ export default function About() {
 
       <section className="px-5 pb-24 max-w-[640px] mx-auto text-center">
         <div className="font-mono text-xs tracking-[.18em] uppercase text-silverDim mb-4">based in</div>
-        <p className="text-ink text-lg font-semibold mb-2">Krugersdorp, South Africa</p>
+        <p className="text-ink text-lg font-semibold mb-2">Wilrogate, Krugersdorp</p>
         <a
-          href="https://www.google.com/maps/search/?api=1&query=Krugersdorp%2C+South+Africa"
+          href="https://www.google.com/maps/search/?api=1&query=Wilrogate%2C+Krugersdorp%2C+Gauteng%2C+South+Africa"
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-2 text-gold text-sm font-semibold hover:underline"

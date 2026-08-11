@@ -1,10 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { services } from "../data/services";
-import ServiceIcon from "./ServiceIcon";
+import DockTile from "./DockTile";
 
 interface Point { x: number; y: number; }
-
-const pivots = ["0% 0%", "100% 0%", "100% 100%", "0% 100%", "50% 50%"];
 
 const accents: Record<string, { tint: string; glow: string; icon: string }> = {
   "full-stack": { tint: "rgba(37,99,235,.28)", glow: "rgba(37,99,235,.55)", icon: "#93b8ff" },
@@ -12,6 +10,7 @@ const accents: Record<string, { tint: string; glow: string; icon: string }> = {
   ai: { tint: "rgba(139,92,246,.30)", glow: "rgba(139,92,246,.55)", icon: "#c4a9ff" },
   staffing: { tint: "rgba(6,182,212,.22)", glow: "rgba(6,182,212,.45)", icon: "#8fe3d0" },
   secure: { tint: "rgba(37,99,235,.24)", glow: "rgba(139,92,246,.4)", icon: "#a8b8ff" },
+  ecommerce: { tint: "rgba(139,92,246,.24)", glow: "rgba(6,182,212,.45)", icon: "#b9a6ff" },
 };
 
 export default function BounceCube() {
@@ -53,11 +52,21 @@ export default function BounceCube() {
 
     const easeInOutQuad = (t: number) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
 
+    // Each landing settles at a different orientation, like a real cube dropped on a
+    // bouncy surface: it tumbles in the air, then comes to rest on whichever face
+    // it happened to land on (including upside down).
+    const restAngles = [0, 90, 180, 270, 180, 90, 0, 270];
+
     function moveTo(from: Point, to: Point, duration: number, onDone: () => void) {
       const start = performance.now();
-      img!.style.transformOrigin = pivots[hopCount % pivots.length];
+      img!.style.transformOrigin = "50% 50%";
+      const fromAngle = restAngles[hopCount % restAngles.length];
       hopCount++;
+      const toAngle = restAngles[hopCount % restAngles.length];
       const dir = hopCount % 2 === 0 ? 1 : -1;
+      // a full tumble plus the difference needed to settle on the next face
+      const spin = dir * 360 + (toAngle - fromAngle);
+      const wobble = dir * 12; // slight sideways twist, like an imperfect landing
       const dist = Math.hypot(to.x - from.x, to.y - from.y);
       const hopHeight = Math.min(130, 55 + dist * 0.35);
 
@@ -71,7 +80,11 @@ export default function BounceCube() {
         const arc = -4 * hopHeight * t * (1 - t);
         const y = yLinear + arc;
         wrap!.style.transform = `translate(${x - half}px, ${y - half}px)`;
-        img!.style.transform = `rotate3d(0.15, 1, 0.08, ${dir * t * 360}deg)`;
+
+        const angle = fromAngle + spin * lt;
+        // the sideways twist peaks mid-flight and settles back to zero on landing
+        const tilt = wobble * Math.sin(Math.PI * t);
+        img!.style.transform = `rotate(${angle}deg) rotate3d(1, 0.35, 0, ${tilt}deg)`;
 
         const proximity = 1 - Math.min(1, Math.abs(arc) / hopHeight);
         const shadowMax = half * 1.7;
@@ -84,6 +97,7 @@ export default function BounceCube() {
           raf = requestAnimationFrame(frame);
         } else {
           cur = to;
+          img!.style.transform = `rotate(${toAngle}deg)`;
           onDone();
         }
       }
@@ -92,16 +106,27 @@ export default function BounceCube() {
 
     function squashAt(p: Point, cb: () => void) {
       const h = half;
+      // impact squash
       wrap!.style.transition = "transform .12s ease-out";
       wrap!.style.transform = `translate(${p.x - h}px, ${p.y - h}px) scale(1.15,0.86)`;
+      // settle back
       timers.push(window.setTimeout(() => {
-        wrap!.style.transition = "transform .4s cubic-bezier(.34,1.35,.64,1)";
+        wrap!.style.transition = "transform .34s cubic-bezier(.34,1.35,.64,1)";
         wrap!.style.transform = `translate(${p.x - h}px, ${p.y - h}px) scale(1,1)`;
       }, 120));
+      // breathe: swell gently while it rests on the service
+      timers.push(window.setTimeout(() => {
+        wrap!.style.transition = "transform .62s ease-in-out";
+        wrap!.style.transform = `translate(${p.x - h}px, ${p.y - h}px) scale(1.09,1.09)`;
+      }, 470));
+      timers.push(window.setTimeout(() => {
+        wrap!.style.transition = "transform .62s ease-in-out";
+        wrap!.style.transform = `translate(${p.x - h}px, ${p.y - h}px) scale(1,1)`;
+      }, 1090));
       timers.push(window.setTimeout(() => {
         wrap!.style.transition = "";
         cb();
-      }, 520));
+      }, 1700));
     }
 
     function cycle() {
@@ -157,23 +182,23 @@ export default function BounceCube() {
 
       <div
         ref={wrapRef}
-        className="absolute w-[130px] h-[130px] sm:w-[170px] sm:h-[170px] md:w-[210px] md:h-[210px] lg:w-[260px] lg:h-[260px] top-0 left-0 z-[5]"
+        className="absolute w-[92px] h-[92px] sm:w-[118px] sm:h-[118px] md:w-[142px] md:h-[142px] lg:w-[168px] lg:h-[168px] top-0 left-0 z-[5]"
         style={{ willChange: "transform" }}
       >
         <div
           ref={imgRef}
           className="w-full h-full"
           style={{
-            backgroundImage: "url(/cube-logo-crushed.jpg)",
-            backgroundSize: "cover",
+            backgroundImage: "url(/cube-logo.png)",
+            backgroundSize: "contain",
             backgroundPosition: "center",
-            mixBlendMode: "screen",
+            backgroundRepeat: "no-repeat",
             filter: "drop-shadow(0 6px 20px rgba(0,0,0,.5)) drop-shadow(0 0 22px rgba(37,99,235,.35))",
           }}
         />
       </div>
 
-      <div className="absolute left-0 right-0 bottom-[5%] flex justify-between items-start px-[2%]">
+      <div className="absolute left-0 right-0 bottom-[5%] flex justify-between items-start gap-1 px-[2%]">
         {services.map((s, i) => {
           const a = accents[s.id];
           const active = activeIdx === i;
@@ -181,31 +206,24 @@ export default function BounceCube() {
             <div
               key={s.id}
               ref={(el) => { dockRefs.current[i] = el; }}
-              className="flex flex-col items-center gap-2.5 flex-1"
+              className="flex flex-col items-center gap-2.5 flex-1 min-w-0"
             >
               <div
-                className={`dock-glass w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 rounded-2xl flex items-center justify-center transition-all duration-300 border ${
-                  active ? "-translate-y-1.5 border-white/40" : "border-white/12"
+                className={`dock-glass w-14 h-14 sm:w-[70px] sm:h-[70px] md:w-[84px] md:h-[84px] rounded-2xl p-2 transition-all duration-300 border ${
+                  active ? "-translate-y-2 border-white/55 scale-105" : "border-white/12"
                 }`}
                 style={{
-                  // the hero dock stays dark-glass in both themes deliberately —
-                  // it's a branded visual centerpiece, not body content, so it keeps
-                  // its own consistent look rather than flattening out in light mode
                   background: active
-                    ? `linear-gradient(160deg, rgba(255,255,255,.18), ${a.tint}, rgba(11,16,32,.92))`
+                    ? `linear-gradient(160deg, rgba(255,255,255,.26), ${a.tint}, rgba(11,16,32,.88))`
                     : `linear-gradient(160deg, rgba(255,255,255,.08), ${a.tint}, rgba(11,16,32,.95))`,
                   boxShadow: active
-                    ? `0 8px 24px rgba(0,0,0,.4), 0 0 30px ${a.glow}, inset 0 1px 0 rgba(255,255,255,.3)`
-                    : `0 4px 14px rgba(0,0,0,.3), 0 0 14px ${a.glow}, inset 0 1px 0 rgba(255,255,255,.15)`,
+                    ? `0 10px 30px rgba(0,0,0,.45), 0 0 46px ${a.glow}, 0 0 90px ${a.glow}, inset 0 1px 0 rgba(255,255,255,.45)`
+                    : `0 4px 14px rgba(0,0,0,.3), 0 0 12px ${a.glow}, inset 0 1px 0 rgba(255,255,255,.15)`,
                 }}
               >
-                <ServiceIcon
-                  id={s.id}
-                  className="w-7 h-7 sm:w-9 sm:h-9 md:w-10 md:h-10 relative z-[1]"
-                  style={{ color: active ? "#ffffff" : a.icon }}
-                />
+                <DockTile id={s.id} active={active} accent={a.icon} />
               </div>
-              <div className={`text-[11px] sm:text-sm font-semibold text-center leading-tight transition-colors ${
+              <div className={`text-[10px] sm:text-xs md:text-[13px] font-semibold text-center leading-tight transition-colors px-0.5 ${
                 active ? "text-ink" : "text-inkDim"
               }`}>
                 {s.shortLabel}

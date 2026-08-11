@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import ThemeToggle from "./ThemeToggle";
 
 const links = [
   { to: "/services", label: "Services" },
@@ -21,10 +20,9 @@ export default function Nav() {
         <Link to="/" className="flex items-center gap-2.5 font-display font-bold tracking-wide text-[17px]">
           <span className="w-[26px] h-[26px] rounded overflow-hidden shrink-0 shadow-[0_0_12px_rgba(217,181,106,.35)]">
             <img
-              src="/cube-logo-crushed.jpg"
+              src="/cube-logo.png"
               alt="Cubed Digital Labs"
-              className="w-full h-full object-cover"
-              style={{ mixBlendMode: "screen" }}
+              className="w-full h-full object-contain"
             />
           </span>
           CUBED <span className="text-inkDim font-medium">DIGITAL LABS</span>
@@ -45,7 +43,6 @@ export default function Nav() {
               </li>
             ))}
           </ul>
-          <ThemeToggle compact />
           <Link to="/contact" className="bg-blue text-white px-[18px] py-[9px] rounded text-sm font-semibold">
             Start a project
           </Link>
@@ -77,9 +74,6 @@ export default function Nav() {
               {l.label}
             </Link>
           ))}
-          <div className="flex justify-center py-2">
-            <ThemeToggle />
-          </div>
           <Link
             to="/contact"
             onClick={() => setOpen(false)}

@@ -85,6 +85,21 @@ export const services: Service[] = [
       "Deeper, specialist-led security review planned as a formal service line as the lab grows.",
     ],
   },
+  {
+    id: "ecommerce",
+    label: "E-Commerce Solutions",
+    shortLabel: "E-Commerce",
+    title: "E-Commerce Solutions",
+    description:
+      "Online stores built to actually sell: secure checkout, multi-currency support, and stock that stays in sync.",
+    tag: "core",
+    icon: "",
+    details: [
+      "Product catalogues, carts, and checkout flows built around how your customers actually buy.",
+      "Payment integration handled with the care a financial-services background demands, including fraud-aware checkout design.",
+      "Multi-currency and shipping logic where you sell across borders, so pricing never surprises a customer at the last step.",
+    ],
+  },
 ];
 
 export const addOns = [

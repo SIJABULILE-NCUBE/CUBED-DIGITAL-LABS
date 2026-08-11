@@ -20,10 +20,13 @@ export const tips: Tip[] = [
   { t: "Why databases use indexes", d: "A database index works like a book's index. Without one, the system has to scan every row to find a match, which gets painfully slow as data grows." },
 ];
 
-/** Picks today's tip, where the "day" rolls over at 06:00 local time instead of midnight. */
+/**
+ * Picks the current tip. Rotates twice a day, at 06:00 and 18:00 local time,
+ * so a returning visitor sees something new later the same day.
+ */
 export function getTodaysTip(): Tip {
   const now = new Date();
   const shifted = new Date(now.getTime() - 6 * 60 * 60 * 1000);
-  const dayNumber = Math.floor(shifted.getTime() / 86400000);
-  return tips[((dayNumber % tips.length) + tips.length) % tips.length];
+  const halfDayNumber = Math.floor(shifted.getTime() / (12 * 60 * 60 * 1000));
+  return tips[((halfDayNumber % tips.length) + tips.length) % tips.length];
 }
