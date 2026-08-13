@@ -1,4 +1,5 @@
 import Layout from "../components/Layout";
+import Seo from "../components/Seo";
 import PageHero from "../components/PageHero";
 import ServiceCard from "../components/ServiceCard";
 import SlowSiteCalculator from "../components/SlowSiteCalculator";
@@ -8,6 +9,11 @@ import { interestingFacts } from "../data/facts";
 export default function Services() {
   return (
     <Layout>
+      <Seo
+        title="Services | Cubed Digital Labs"
+        description="Six disciplines: full stack engineering, cloud, AI-powered solutions, digital staffing, secure-by-design builds and e-commerce."
+        path="/services"
+      />
       <PageHero
         eyebrow="what we do"
         title="Six disciplines. One lab."

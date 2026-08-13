@@ -1,6 +1,11 @@
 import { Link } from "react-router-dom";
 import Layout from "../components/Layout";
+import Seo from "../components/Seo";
 import BounceCube from "../components/BounceCube";
+import CubeBand from "../components/CubeBand";
+import HeroHeadline from "../components/HeroHeadline";
+import { useSound } from "../hooks/useSound";
+import { useEffect, useState } from "react";
 import DailyTip from "../components/DailyTip";
 import ServiceCard from "../components/ServiceCard";
 import { services } from "../data/services";
@@ -15,33 +20,80 @@ const creds = [
 ];
 
 export default function Home() {
+  const { click, enabled, toggle } = useSound();
+  const [startedIntro, setStartedIntro] = useState(false);
+
+  // Browsers block all audio until the visitor interacts with the page. If they
+  // toggle sound on before the intro starts, we get the click sounds. If they
+  // ignore the prompt for a bit, we start the intro silently so nothing stalls.
+  useEffect(() => {
+    if (startedIntro) return;
+    if (enabled) { setStartedIntro(true); return; }
+    const t = window.setTimeout(() => setStartedIntro(true), 4500);
+    return () => clearTimeout(t);
+  }, [enabled, startedIntro]);
+
+  function handleEnableAndStart() {
+    toggle();
+    setStartedIntro(true);
+  }
+
   return (
     <Layout>
-      <section className="hero-section relative z-[2] min-h-screen flex flex-col items-center justify-start text-center px-5 pt-[120px] pb-16">
-        <div className="relative z-[1] w-full flex flex-col items-center">
-        <div className="font-mono text-xs tracking-[.18em] uppercase text-silverDim mb-5 flex items-center gap-2.5">
-          <span className="w-6 h-px bg-line" />
-          cubeddigital.co.za
-          <span className="w-6 h-px bg-line" />
+      <Seo
+        title="Cubed Digital Labs | Web Development in Krugersdorp, Gauteng"
+        description="Full-stack engineering, cloud, AI and e-commerce builds for South African businesses. Code today. Build tomorrow. Scale forever."
+        path="/"
+      />
+      <section className="hero-section relative z-[2] min-h-screen flex flex-col items-center justify-start text-center pt-[120px] pb-16">
+        <div className="relative z-[1] w-full flex flex-col items-center px-5">
+          <div className="font-mono text-xs tracking-[.18em] uppercase text-silverDim mb-5 flex items-center gap-2.5">
+            <span className="w-6 h-px bg-line" />
+            cubeddigital.co.za
+            <span className="w-6 h-px bg-line" />
+          </div>
+          {startedIntro ? (
+            <HeroHeadline onKey={click} onDone={() => {}} />
+          ) : (
+            <div className="text-center">
+              <h1 className="font-display font-bold leading-[1.02] text-[clamp(36px,6.5vw,80px)]">
+                <span className="hero-silver opacity-40">Code today.</span><br />
+                <span className="hero-gold opacity-40">Build tomorrow.</span>{" "}
+                <span className="hero-silver opacity-40">Scale forever.</span>
+              </h1>
+              <button
+                onClick={handleEnableAndStart}
+                className="mt-6 inline-flex items-center gap-2 rounded-full border border-gold/60 text-gold bg-gold/10 px-5 py-2.5 text-sm font-semibold hover:bg-gold/20 transition-colors"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="w-4 h-4">
+                  <path d="M11 5L6 9H3v6h3l5 4V5z" strokeLinejoin="round" />
+                  <path d="M15.5 8.5a5 5 0 010 7M18.5 6a9 9 0 010 12" strokeLinecap="round" />
+                </svg>
+                Click to watch with sound
+              </button>
+            </div>
+          )}
+          <p className="max-w-[560px] mx-auto mt-5 text-inkDim text-base leading-relaxed">
+            Full-stack engineering, cloud, and AI-powered builds for businesses who want a website that actually works as hard as they do.
+          </p>
         </div>
-        <h1 className="font-display font-bold leading-[1.02] text-[clamp(36px,6.5vw,80px)] text-gradient-silver">
-          Code today.<br />
-          <span className="text-gradient-gold">Build tomorrow.</span> Scale forever.
-        </h1>
-        <p className="max-w-[560px] mx-auto mt-5 text-inkDim text-base leading-relaxed">
-          Full-stack engineering, cloud, and AI-powered builds for businesses who want a website that actually works as hard as they do.
-        </p>
 
-        <BounceCube />
-
-        <div className="flex gap-3.5 flex-wrap justify-center mt-6">
-          <Link to="/contact" className="bg-blue text-white px-6 py-3 rounded font-semibold text-sm">
-            Start a project
-          </Link>
-          <Link to="/services" className="border border-line text-ink px-6 py-3 rounded font-semibold text-sm hover:border-silverDim hover:bg-white/[.04]">
-            See what we build
-          </Link>
+        {/* full-width band, deliberately outside the padded container */}
+        <div className="relative z-[1] w-full my-8">
+          <CubeBand />
         </div>
+
+        <div className="relative z-[1] w-full flex flex-col items-center px-5">
+          <BounceCube />
+
+          <div className="flex gap-5 flex-wrap justify-center mt-10">
+            <Link to="/contact" className="cube-btn cube-btn-solid">
+              <span>Start a project</span>
+            </Link>
+            <Link to="/services" className="cube-btn cube-btn-outline">
+              <span>See what we build</span>
+            </Link>
+          </div>
         </div>
       </section>
 

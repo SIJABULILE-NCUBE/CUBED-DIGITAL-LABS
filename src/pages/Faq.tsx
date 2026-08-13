@@ -1,4 +1,5 @@
 import Layout from "../components/Layout";
+import Seo from "../components/Seo";
 import PageHero from "../components/PageHero";
 import FaqAccordion, { type FaqEntry } from "../components/FaqAccordion";
 
@@ -55,6 +56,11 @@ const faqs: FaqEntry[] = [
 export default function Faq() {
   return (
     <Layout>
+      <Seo
+        title="FAQ | Cubed Digital Labs"
+        description="Straight answers on pricing, timelines, hosting, security, POPIA and how to get started with Cubed Digital Labs."
+        path="/faq"
+      />
       <PageHero
         eyebrow="questions"
         title="Frequently asked"

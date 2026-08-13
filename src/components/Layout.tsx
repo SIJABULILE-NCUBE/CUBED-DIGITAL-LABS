@@ -11,8 +11,11 @@ export default function Layout({ children }: { children: ReactNode }) {
       <CodeRain />
       <div className="bg-glow" />
       <div className="grain" />
+      <a href="#main" className="skip-link">Skip to main content</a>
       <Nav />
-      {children}
+      <main id="main" tabIndex={-1}>
+        {children}
+      </main>
       <TechStack />
       <Footer />
       <WhatsAppFab />

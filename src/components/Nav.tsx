@@ -43,8 +43,8 @@ export default function Nav() {
               </li>
             ))}
           </ul>
-          <Link to="/contact" className="bg-blue text-white px-[18px] py-[9px] rounded text-sm font-semibold">
-            Start a project
+          <Link to="/contact" className="nav-cta-dramatic">
+            <span>Start a project</span>
           </Link>
         </div>
 
@@ -77,9 +77,9 @@ export default function Nav() {
           <Link
             to="/contact"
             onClick={() => setOpen(false)}
-            className="mt-1.5 px-3 py-3.5 rounded-lg text-center font-semibold bg-blue text-white"
+            className="nav-cta-dramatic mt-1.5 justify-center"
           >
-            Start a project
+            <span>Start a project</span>
           </Link>
         </div>
       )}

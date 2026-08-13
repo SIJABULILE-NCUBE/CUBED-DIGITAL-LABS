@@ -6,6 +6,9 @@ import Services from "./pages/Services";
 import Work from "./pages/Work";
 import Faq from "./pages/Faq";
 import Contact from "./pages/Contact";
+import Privacy from "./pages/Privacy";
+import ThankYou from "./pages/ThankYou";
+import NotFound from "./pages/NotFound";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -26,6 +29,9 @@ export default function App() {
         <Route path="/work" element={<Work />} />
         <Route path="/faq" element={<Faq />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="/privacy" element={<Privacy />} />
+        <Route path="/thank-you" element={<ThankYou />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>
   );

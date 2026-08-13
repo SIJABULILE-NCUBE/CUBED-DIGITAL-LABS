@@ -1,5 +1,14 @@
 import Layout from "../components/Layout";
+import Seo from "../components/Seo";
 import PageHero from "../components/PageHero";
+import ListenButton from "../components/ListenButton";
+
+const whyCubedNarration = [
+  "Cubed Digital Labs is a Krugersdorp based full stack development lab.",
+  "It was founded on a simple observation. Most small businesses either overpay for a corporate agency they don't need, or underpay for a template site that can't grow with them. Cubed sits deliberately in between. Real engineering, without the overhead.",
+  "That approach is shaped by careers that started outside of software entirely. Backgrounds spanning financial services, risk, and investigative auditing built a habit of asking, what could go wrong here, and how would we know, before asking how do we build this. That question gets asked on every project, technical or not.",
+  "Cubed is a deliberately small team. Client engagement and partnerships are handled by a dedicated point of contact, engineering is done in house, and specialist cybersecurity support is brought in when a project calls for it.",
+].join(" ");
 
 const values = [
   { h: "Precision", d: "Every build is planned and risk-assessed before a line of code is written." },
@@ -22,22 +31,32 @@ const industries = ["Small & Medium Businesses", "E-commerce & Retail", "Communi
 export default function About() {
   return (
     <Layout>
+      <Seo
+        title="About | Cubed Digital Labs"
+        description="A Krugersdorp web development lab pairing modern engineering with risk and compliance discipline. Real engineering, without the agency overhead."
+        path="/about"
+      />
       <PageHero
         eyebrow="about the lab"
         title="Why Cubed"
         description="Technology treated with the same rigour as any other business risk: understood properly, tested properly, and built to last."
       />
 
-      <section className="px-5 pb-24 max-w-[640px] mx-auto text-center">
+      <section className="px-5 pb-24">
+        <div className="max-w-[720px] mx-auto text-center glass-panel rounded-2xl px-7 py-9 md:px-10 md:py-11">
         <p className="text-inkDim text-base leading-[1.75] mb-4">
           Cubed Digital Labs is a Krugersdorp-based full-stack development lab. It was founded on a simple observation: most small businesses either overpay for a corporate agency they don't need, or underpay for a template site that can't grow with them. Cubed sits deliberately in between: real engineering, without the overhead.
         </p>
         <p className="text-inkDim text-base leading-[1.75] mb-4">
-          That approach is shaped by a career that started outside of software entirely. Years spent in financial services and credit risk, plus a qualification in Forensic and Investigative Auditing, built a habit of asking "what could go wrong here, and how would we know?" before asking "how do we build this?" That question gets asked on every project, technical or not.
+          That approach is shaped by careers that started outside of software entirely. Backgrounds spanning financial services, risk, and investigative auditing built a habit of asking "what could go wrong here, and how would we know?" before asking "how do we build this?" That question gets asked on every project, technical or not.
         </p>
         <p className="text-inkDim text-base leading-[1.75]">
-          Cubed is currently a solo, founder-led lab. That's a deliberate choice for now. It means every client works directly with the person actually writing the code, not a rotating account team.
+          Cubed is a deliberately small team. Client engagement and partnerships are handled by a dedicated point of contact, engineering is done in-house, and specialist cybersecurity support is brought in when a project calls for it. Small enough that you always deal with people who know your project by name, structured enough that nothing depends on one person being available.
         </p>
+        <div className="mt-7 flex justify-center">
+          <ListenButton text={whyCubedNarration} />
+        </div>
+        </div>
       </section>
 
       <section className="px-5 pb-24">
@@ -87,14 +106,24 @@ export default function About() {
         </div>
         <div className="flex flex-wrap gap-2.5 justify-center max-w-[800px] mx-auto">
           {industries.map((tag) => (
-            <span key={tag} className="font-mono text-[12.5px] text-inkDim border border-line px-4 py-2 rounded-full">
+            <span
+              key={tag}
+              className="font-mono text-[12.5px] px-4 py-2 rounded-full border transition-colors"
+              style={{
+                color: "#DDD2FF",
+                borderColor: "rgba(167,139,250,.45)",
+                background: "linear-gradient(160deg, rgba(139,92,246,.20), rgba(76,29,149,.28))",
+                boxShadow: "0 0 18px rgba(139,92,246,.18), inset 0 1px 0 rgba(255,255,255,.10)",
+              }}
+            >
               {tag}
             </span>
           ))}
         </div>
       </section>
 
-      <section className="px-5 pb-24 max-w-[640px] mx-auto text-center">
+      <section className="px-5 pb-24">
+        <div className="max-w-[720px] mx-auto text-center glass-panel rounded-2xl px-7 py-9 md:px-10 md:py-11">
         <div className="font-mono text-xs tracking-[.18em] uppercase text-silverDim mb-4">based in</div>
         <p className="text-ink text-lg font-semibold mb-2">Wilrogate, Krugersdorp</p>
         <a
@@ -109,6 +138,7 @@ export default function About() {
           </svg>
           Open in Google Maps
         </a>
+        </div>
       </section>
     </Layout>
   );

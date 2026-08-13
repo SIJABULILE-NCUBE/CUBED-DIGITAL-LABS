@@ -9,9 +9,60 @@
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
     <title>Cubed Digital Labs — Full-Stack Web Development, Gauteng</title>
     <meta name="description" content="Full-stack engineering, cloud, and AI-powered web builds for South African businesses. Code today. Build tomorrow. Scale forever." />
+    <link rel="canonical" href="https://cubeddigital.co.za/" />
+    <meta property="og:image" content="https://cubeddigital.co.za/share-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Local business schema: helps Google show the business for
+         "web developer Krugersdorp" style local searches -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "name": "Cubed Digital Labs",
+        "description": "Full-stack web development, cloud, AI-powered solutions, digital staffing, secure-by-design builds and e-commerce for South African businesses.",
+        "url": "https://cubeddigital.co.za",
+        "email": "info@cubeddigital.co.za",
+        "telephone": "+27743314940",
+        "image": "https://cubeddigital.co.za/share-image.jpg",
+        "priceRange": "$$",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Krugersdorp",
+          "addressRegion": "Gauteng",
+          "addressCountry": "ZA"
+        },
+        "areaServed": [
+          { "@type": "City", "name": "Krugersdorp" },
+          { "@type": "City", "name": "Johannesburg" },
+          { "@type": "AdministrativeArea", "name": "Gauteng" },
+          { "@type": "Country", "name": "South Africa" }
+        ],
+        "knowsAbout": [
+          "Web development", "React", "TypeScript", "E-commerce",
+          "Cloud hosting", "Website security", "POPIA compliance"
+        ]
+      }
+    </script>
   </head>
   <body>
+    <!-- Static copy so Netlify detects the form at build time. Hidden from users;
+         the real form lives in the React Contact page. -->
+    <form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <input type="tel" name="phone" />
+      <textarea name="message"></textarea>
+      <input name="bot-field" />
+    </form>
+
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <!-- Cloudflare Web Analytics (cookieless, no consent banner needed).
+         Replace YOUR_TOKEN_HERE with the token from your Cloudflare dashboard,
+         then uncomment. Until then it stays inactive.
+    <script defer src="https://static.cloudflareinsights.com/beacon.min.js"
+      data-cf-beacon='{"token": "YOUR_TOKEN_HERE"}'></script>
+    -->
   </body>
 </html>

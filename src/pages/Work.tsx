@@ -1,4 +1,5 @@
 import Layout from "../components/Layout";
+import Seo from "../components/Seo";
 import PageHero from "../components/PageHero";
 
 interface Project {
@@ -62,6 +63,11 @@ const statusStyles: Record<Project["status"], string> = {
 export default function Work() {
   return (
     <Layout>
+      <Seo
+        title="Our Work | Cubed Digital Labs"
+        description="Real projects from Cubed Digital Labs, including a live deployed client site and products built from scratch."
+        path="/work"
+      />
       <PageHero
         eyebrow="selected work"
         title="What's been built so far"
