@@ -1,102 +1,38 @@
-import Layout from "../components/Layout";
-import Seo from "../components/Seo";
-import PageHero from "../components/PageHero";
-
-interface Project {
-  status: "live" | "portfolio" | "capstone" | "progress";
-  statusLabel: string;
-  title: string;
-  description: string;
-  stack: string;
-  link?: string;
-}
-
-const projects: Project[] = [
-  {
-    status: "live",
-    statusLabel: "Live",
-    title: "House of Laundry",
-    description:
-      "A full e-commerce build for a real laundry business: seven pages, cart functionality, custom themed animations, and dark mode, taken from client brief through to deployment.",
-    stack: "React · Tailwind CSS · Netlify",
-    link: "https://house-of-laundry.netlify.app",
-  },
-  {
-    status: "portfolio",
-    statusLabel: "Portfolio project",
-    title: "CreditWise AI",
-    description:
-      'A personal finance web app with a distinctive "ledger" visual identity, built to bring a credit-risk background directly into a working product.',
-    stack: "React 19 · TypeScript · Vite",
-  },
-  {
-    status: "capstone",
-    statusLabel: "Capstone project",
-    title: "Neighbourloan",
-    description:
-      "A neighbourhood tool-lending marketplace with a built-in Trust Score system, a founder-track capstone that weaves risk-scoring logic into the product itself.",
-    stack: "React · TypeScript · Vite",
-  },
-  {
-    status: "progress",
-    statusLabel: "In progress",
-    title: "Corporate site with animated intro",
-    description: "A business website currently in build, featuring a custom animated hero sequence designed specifically for the brand.",
-    stack: "React · Custom animation",
-  },
-  {
-    status: "progress",
-    statusLabel: "In progress",
-    title: "Programme & calendar management app",
-    description: "A custom scheduling and programme-management tool currently in build for a community organisation, replacing manual calendar coordination.",
-    stack: "React · TypeScript · Supabase",
-  },
-];
-
-const statusStyles: Record<Project["status"], string> = {
-  live: "text-[#8fe3a8] border border-[#8fe3a8]/40",
-  portfolio: "text-[#8fe3a8] border border-[#8fe3a8]/40",
-  capstone: "text-[#8fe3a8] border border-[#8fe3a8]/40",
-  progress: "text-gold border border-gold/40",
-};
+import { ArrowLink, Award, Badge, ClosingInvitation, Container, PageIntro, PhoneScreen } from '../components/ui'
 
 export default function Work() {
   return (
-    <Layout>
-      <Seo
-        title="Our Work | Cubed Digital Labs"
-        description="Real projects from Cubed Digital Labs, including a live deployed client site and products built from scratch."
-        path="/work"
-      />
-      <PageHero
-        eyebrow="selected work"
-        title="What's been built so far"
-        description="Cubed Digital Labs is a young lab. Here's the real work behind it, shown honestly rather than padded out."
-      />
-
-      <section className="px-5 pb-8">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-[1120px] mx-auto">
-          {projects.map((p) => (
-            <div key={p.title} className="border border-line rounded-2xl bg-panel backdrop-blur-sm p-7 shadow-[0_8px_24px_rgba(0,0,0,.3),inset_0_1px_0_rgba(255,255,255,.05)]">
-              <span className={`inline-block font-mono text-[10px] tracking-wide uppercase px-2.5 py-1 rounded-full mb-4 ${statusStyles[p.status]}`}>
-                {p.statusLabel}
-              </span>
-              <h3 className="font-display font-semibold text-lg mb-2.5">{p.title}</h3>
-              <p className="text-[13.5px] text-inkDim leading-relaxed mb-3.5">{p.description}</p>
-              <div className="font-mono text-[11px] text-silverDim mb-4">{p.stack}</div>
-              {p.link && (
-                <a href={p.link} target="_blank" rel="noopener noreferrer" className="text-[13px] font-semibold text-gold inline-flex items-center gap-1.5 hover:underline">
-                  Visit the live site →
-                </a>
-              )}
+    <>
+      <PageIntro label="Work" title="Explore our work.">
+        <p>Discover our projects, with clear information about what each one does and its current stage of development.</p>
+      </PageIntro>
+      <Container className="py-14 md:py-20">
+        <article className="grid overflow-hidden rounded-xl bg-night text-white lg:grid-cols-2">
+          <div className="p-7 sm:p-12 lg:p-16">
+            <h2 className="mb-5">Thembeka</h2>
+            <Badge dark>Demo prototype. Not a live money-transfer service.</Badge>
+            <p className="my-6 max-w-[42ch] text-xl">
+              An award-winning prototype exploring how people in South Africa can send money home to other African countries with greater confidence.
+            </p>
+            <Award dark />
+            <p className="mt-6 text-white/85">Created with JavaScript and QVAC.</p>
+            <div className="mt-6">
+              <ArrowLink to="/work/thembeka" light>
+                View project
+              </ArrowLink>
             </div>
-          ))}
-        </div>
-
-        <p className="max-w-[720px] mx-auto mt-11 text-center text-sm text-inkDim leading-[1.7] border-t border-line pt-8">
-          Every project on this page is real and verifiable: a live client site you can open right now, working products built from scratch, and current work in progress. We would rather show you a short honest list than a long invented one. There is room here for your project next.
-        </p>
-      </section>
-    </Layout>
-  );
+          </div>
+          <div className="flex h-[28rem] items-start justify-center overflow-hidden bg-night-raised px-6 pt-12 lg:h-auto lg:max-h-[38rem]">
+            <PhoneScreen
+              eager
+              src="/images/thembeka-scam-warning.webp"
+              alt="Thembeka flags a payment request as high risk and explains the warning signs"
+              className="w-full max-w-72"
+            />
+          </div>
+        </article>
+      </Container>
+      <ClosingInvitation />
+    </>
+  )
 }

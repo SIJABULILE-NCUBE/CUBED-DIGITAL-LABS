@@ -1,66 +1,72 @@
-import Layout from "../components/Layout";
-import PageHero from "../components/PageHero";
-import Seo from "../components/Seo";
+import type { ReactNode } from 'react'
+import { Container, PageIntro } from '../components/ui'
+import { site } from '../content/site'
 
-const sections = [
-  {
-    h: "Who we are",
-    p: "Cubed Digital Labs is a web development lab based in Wilrogate, Krugersdorp, Gauteng, South Africa. You can reach us at info@cubeddigital.co.za or on 074 331 4940.",
-  },
-  {
-    h: "What information we collect",
-    p: "If you contact us through the form on this site, we collect the name, email address, and message you choose to give us. If you contact us by phone, WhatsApp or email, we hold whatever you send us in that message. We do not collect any other personal information from visitors browsing this site.",
-  },
-  {
-    h: "Why we collect it",
-    p: "Only to respond to your enquiry and, if you become a client, to deliver the work you have asked for. We do not sell your information, and we do not share it with third parties for marketing.",
-  },
-  {
-    h: "Website analytics",
-    p: "We use a privacy-focused analytics tool that does not use cookies and does not track individuals across websites. It tells us how many people visited a page and which pages are popular. It does not build a profile of you.",
-  },
-  {
-    h: "How long we keep it",
-    p: "Enquiries are kept only as long as needed to respond and, where relevant, for the duration of a project and any period we are legally required to keep business records. After that they are deleted.",
-  },
-  {
-    h: "How we protect it",
-    p: "Access to enquiries is limited to the people who need it to respond to you. Data sent through this site travels over an encrypted connection.",
-  },
-  {
-    h: "Your rights under POPIA",
-    p: "Under South Africa's Protection of Personal Information Act, you may ask what personal information we hold about you, ask us to correct it, or ask us to delete it. Email info@cubeddigital.co.za and we will respond. If you are not satisfied, you may lodge a complaint with the Information Regulator of South Africa.",
-  },
-  {
-    h: "Changes to this policy",
-    p: "If this policy changes, the updated version will be posted on this page.",
-  },
-];
+function Section({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className="grid gap-3 border-t border-line-strong py-9 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
+      <h2 className="text-2xl!">{title}</h2>
+      <div className="max-w-[65ch] space-y-4 text-muted">{children}</div>
+    </section>
+  )
+}
 
 export default function Privacy() {
+  const email = (
+    <a href={`mailto:${site.email}`} className="text-fg underline">
+      {site.email}
+    </a>
+  )
   return (
-    <Layout>
-      <Seo
-        title="Privacy Policy | Cubed Digital Labs"
-        description="How Cubed Digital Labs collects, uses and protects your personal information, and your rights under POPIA."
-        path="/privacy"
-      />
-      <PageHero
-        eyebrow="your data"
-        title="Privacy Policy"
-        description="Plain language, no legal maze. Here is exactly what we collect, why, and what you can ask us to do about it."
-      />
-      <section className="px-5 pb-24">
-        <div className="max-w-[760px] mx-auto glass-panel rounded-2xl px-7 py-9 md:px-10 md:py-11 text-left">
-          {sections.map((s) => (
-            <div key={s.h} className="mb-7 last:mb-0">
-              <h2 className="font-display font-semibold text-[17px] mb-2 text-ink">{s.h}</h2>
-              <p className="text-inkDim text-[14.5px] leading-relaxed">{s.p}</p>
-            </div>
-          ))}
-          <p className="text-silverDim text-[12px] mt-9 font-mono">Last updated: August 2026</p>
-        </div>
-      </section>
-    </Layout>
-  );
+    <>
+      <PageIntro label="Privacy" title="Privacy notice">
+        <p>This notice explains what happens to the details you share with {site.name} through this website.</p>
+      </PageIntro>
+      <Container className="pb-24">
+        <Section title="What we collect">
+          <p>
+            When you send an enquiry, we receive your name, email address and project description, plus your company, budget
+            and timeline if you choose to add them.
+          </p>
+          <p>Please do not send ID numbers, banking details or confidential customer information through the form.</p>
+        </Section>
+        <Section title="Why we use it">
+          <p>
+            We use your details to reply to your enquiry and discuss your project. We do not sell them or add you to a
+            marketing list.
+          </p>
+        </Section>
+        <Section title="Who handles it">
+          <p>
+            Our website and enquiry form are hosted by Netlify, which receives and stores enquiries on our behalf. Copies are
+            also sent to our business email. These providers may process information outside South Africa.
+          </p>
+          <p>If you message us on WhatsApp, WhatsApp handles that chat under its own privacy policy.</p>
+          <p>Netlify may also record technical details, such as IP addresses, to run the website and block spam.</p>
+        </Section>
+        <Section title="Cookies and tracking">
+          <p>
+            We do not use advertising or analytics cookies. If you switch between light and dark mode, your browser remembers
+            your choice on your device.
+          </p>
+          <p>The map on our contact page comes from Google, which may set its own cookies when the map loads.</p>
+        </Section>
+        <Section title="How long we keep it">
+          <p>
+            We keep your enquiry for as long as we need it to deal with your request or the project that follows, or as the
+            law requires. You can ask us to delete it sooner.
+          </p>
+        </Section>
+        <Section title="Your rights">
+          <p>
+            Under the Protection of Personal Information Act (POPIA), you can ask to see, correct or delete the personal
+            information we hold about you, or object to how we use it. Email {email}.
+          </p>
+          <p>
+            If you are not satisfied with our response, you can complain to the Information Regulator of South Africa.
+          </p>
+        </Section>
+      </Container>
+    </>
+  )
 }

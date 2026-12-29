@@ -1,66 +1,47 @@
-import { useTheme } from "../context/ThemeContext";
+import { useSyncExternalStore } from 'react'
 
-const options = [
-  { id: "light" as const, label: "Light" },
-  { id: "dark" as const, label: "Dark" },
-  { id: "system" as const, label: "System" },
-];
+type Theme = 'dark' | 'light'
 
-function Icon({ id }: { id: "light" | "dark" | "system" }) {
-  if (id === "light") {
-    return (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="w-4 h-4">
-        <circle cx="12" cy="12" r="4.2" />
-        <path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12h2.5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8" strokeLinecap="round" />
-      </svg>
-    );
+const listeners = new Set<() => void>()
+const getTheme = () => document.documentElement.dataset.theme as Theme
+
+function setTheme(theme: Theme) {
+  document.documentElement.dataset.theme = theme
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0E1519' : '#F7F5F0')
+  try {
+    localStorage.setItem('cubed-theme', theme)
+  } catch {
+    // Private browsing can block storage. The theme still changes for this visit.
   }
-  if (id === "dark") {
-    return (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="w-4 h-4">
-        <path d="M20 14.5A8.5 8.5 0 019.5 4a8.5 8.5 0 1010.5 10.5z" strokeLinejoin="round" />
-      </svg>
-    );
-  }
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="w-4 h-4">
-      <rect x="3" y="4.5" width="18" height="12" rx="2" />
-      <path d="M8 20h8M12 16.5V20" strokeLinecap="round" />
-    </svg>
-  );
+  listeners.forEach((notify) => notify())
 }
 
-export default function ThemeToggle({ compact = false }: { compact?: boolean }) {
-  const { theme, setTheme } = useTheme();
+export default function ThemeToggle() {
+  const theme = useSyncExternalStore((notify) => {
+    listeners.add(notify)
+    return () => listeners.delete(notify)
+  }, getTheme)
+  const next: Theme = theme === 'dark' ? 'light' : 'dark'
+  const label = `Switch to ${next} mode`
 
   return (
-    <div
-      className={`inline-flex items-center gap-0.5 rounded-full border border-line bg-panel p-0.5 ${compact ? "" : ""}`}
-      role="radiogroup"
-      aria-label="Theme"
+    <button
+      type="button"
+      onClick={() => setTheme(next)}
+      aria-label={label}
+      title={label}
+      className="grid size-11 place-items-center rounded-lg border border-line-strong transition-colors hover:border-fg"
     >
-      {options.map((opt) => {
-        const active = theme === opt.id;
-        return (
-          <button
-            key={opt.id}
-            role="radio"
-            aria-checked={active}
-            onClick={() => setTheme(opt.id)}
-            title={opt.label}
-            className={`flex items-center justify-center gap-1.5 rounded-full transition-all duration-200 ${
-              compact ? "w-8 h-8" : "px-3 py-1.5"
-            } ${
-              active
-                ? "bg-blue text-white"
-                : "text-inkDim hover:text-ink"
-            }`}
-          >
-            <Icon id={opt.id} />
-            {!compact && <span className="text-[11.5px] font-semibold">{opt.label}</span>}
-          </button>
-        );
-      })}
-    </div>
-  );
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        {theme === 'dark' ? (
+          <>
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.9 4.900l1.4 1.400M17.7 17.700l1.4 1.400M2 12h2M20 12h2M4.9 19.100l1.4-1.400M17.7 6.300l1.4-1.4" />
+          </>
+        ) : (
+          <path d="M21 12.800A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.800Z" />
+        )}
+      </svg>
+    </button>
+  )
 }

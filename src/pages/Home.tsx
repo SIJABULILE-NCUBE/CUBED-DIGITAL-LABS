@@ -1,140 +1,149 @@
-import { Link } from "react-router-dom";
-import Layout from "../components/Layout";
-import Seo from "../components/Seo";
-import BounceCube from "../components/BounceCube";
-import CubeBand from "../components/CubeBand";
-import HeroHeadline from "../components/HeroHeadline";
-import { useSound } from "../hooks/useSound";
-import { useEffect, useState } from "react";
-import DailyTip from "../components/DailyTip";
-import ServiceCard from "../components/ServiceCard";
-import { services } from "../data/services";
-
-const creds = [
-  { n: "Engineering first", d: "Modern React and TypeScript builds wired to real databases and APIs, written to be maintained and extended rather than replaced in a year." },
-  { n: "Risk assessed before it ships", d: "Every build is pressure-tested for what could go wrong, drawn from years of professional risk assessment. Problems get found before your customers do." },
-  { n: "Evidence over assumption", d: "An investigative and audit background means requirements get verified rather than assumed. It is how bad specs and quiet bugs get caught early." },
-  { n: "Compliance-aware by default", d: "Experience in tightly regulated environments means POPIA, data handling and disclosure are designed in from the start, not bolted on before launch." },
-  { n: "Plain business language", d: "Client-facing and facilitation experience, so scope, cost and trade-offs are explained in terms you can act on, without the jargon." },
-  { n: "Direct access", d: "You deal with the person actually building your site, at every stage. No account handlers, no hand-offs." },
-];
+import { Cube } from '../components/Cubes'
+import DailyTip from '../components/DailyTip'
+import Faq from '../components/Faq'
+import Glossary from '../components/Glossary'
+import Hero from '../components/Hero'
+import ServiceIcon from '../components/ServiceIcon'
+import Technologies from '../components/Technologies'
+import { ArrowLink, Award, Badge, ClosingInvitation, Container, FounderPhoto, Label, PhoneScreen } from '../components/ui'
+import { products } from '../content/products'
+import { processSteps, services } from '../content/services'
 
 export default function Home() {
-  const { click, enabled, toggle } = useSound();
-  const [startedIntro, setStartedIntro] = useState(false);
-
-  // Browsers block all audio until the visitor interacts with the page. If they
-  // toggle sound on before the intro starts, we get the click sounds. If they
-  // ignore the prompt for a bit, we start the intro silently so nothing stalls.
-  useEffect(() => {
-    if (startedIntro) return;
-    if (enabled) { setStartedIntro(true); return; }
-    const t = window.setTimeout(() => setStartedIntro(true), 4500);
-    return () => clearTimeout(t);
-  }, [enabled, startedIntro]);
-
-  function handleEnableAndStart() {
-    toggle();
-    setStartedIntro(true);
-  }
-
   return (
-    <Layout>
-      <Seo
-        title="Cubed Digital Labs | Web Development in Krugersdorp, Gauteng"
-        description="Full-stack engineering, cloud, AI and e-commerce builds for South African businesses. Code today. Build tomorrow. Scale forever."
-        path="/"
-      />
-      <section className="hero-section relative z-[2] min-h-screen flex flex-col items-center justify-start text-center pt-[120px] pb-16">
-        <div className="relative z-[1] w-full flex flex-col items-center px-5">
-          <div className="font-mono text-xs tracking-[.18em] uppercase text-silverDim mb-5 flex items-center gap-2.5">
-            <span className="w-6 h-px bg-line" />
-            cubeddigital.co.za
-            <span className="w-6 h-px bg-line" />
-          </div>
-          {startedIntro ? (
-            <HeroHeadline onKey={click} onDone={() => {}} />
-          ) : (
-            <div className="text-center">
-              <h1 className="font-display font-bold leading-[1.02] text-[clamp(36px,6.5vw,80px)]">
-                <span className="hero-silver opacity-40">Code today.</span><br />
-                <span className="hero-gold opacity-40">Build tomorrow.</span>{" "}
-                <span className="hero-silver opacity-40">Scale forever.</span>
-              </h1>
-              <button
-                onClick={handleEnableAndStart}
-                className="mt-6 inline-flex items-center gap-2 rounded-full border border-gold/60 text-gold bg-gold/10 px-5 py-2.5 text-sm font-semibold hover:bg-gold/20 transition-colors"
-              >
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="w-4 h-4">
-                  <path d="M11 5L6 9H3v6h3l5 4V5z" strokeLinejoin="round" />
-                  <path d="M15.5 8.5a5 5 0 010 7M18.5 6a9 9 0 010 12" strokeLinecap="round" />
-                </svg>
-                Click to watch with sound
-              </button>
-            </div>
-          )}
-          <p className="max-w-[560px] mx-auto mt-5 text-inkDim text-base leading-relaxed">
-            Full-stack engineering, cloud, and AI-powered builds for businesses who want a website that actually works as hard as they do.
-          </p>
-        </div>
+    <>
+      <Hero />
+      <DailyTip />
 
-        {/* full-width band, deliberately outside the padded container */}
-        <div className="relative z-[1] w-full my-8">
-          <CubeBand />
-        </div>
-
-        <div className="relative z-[1] w-full flex flex-col items-center px-5">
-          <BounceCube />
-
-          <div className="flex gap-5 flex-wrap justify-center mt-10">
-            <Link to="/contact" className="cube-btn cube-btn-solid">
-              <span>Start a project</span>
-            </Link>
-            <Link to="/services" className="cube-btn cube-btn-outline">
-              <span>See what we build</span>
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="px-5 pb-24">
-        <div className="text-center mb-12">
-          <div className="font-mono text-sm tracking-[.2em] uppercase text-silverDim mb-6 flex items-center justify-center gap-3">
-            <span className="w-8 h-px bg-line" />what we do<span className="w-8 h-px bg-line" />
-          </div>
-          <h2 className="font-display font-bold text-[clamp(34px,5vw,56px)] leading-tight">Six disciplines. One lab.</h2>
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-line border border-line rounded-[10px] overflow-hidden max-w-[1120px] mx-auto">
-          {services.map((s) => (
-            <ServiceCard key={s.id} service={s} />
-          ))}
-        </div>
-        <div className="text-center mt-9">
-          <Link to="/services" className="border border-line text-ink px-6 py-3 rounded font-semibold text-sm hover:border-silverDim hover:bg-white/[.04]">
-            See full service details
-          </Link>
-        </div>
-      </section>
-
-      <section className="px-5 pb-16">
-        <DailyTip />
-      </section>
-
-      <section className="px-5 pb-20">
-        <div className="max-w-[1120px] mx-auto">
-          <div className="text-center mb-8">
-            <div className="font-mono text-[11px] tracking-[.18em] uppercase text-silverDim">the thinking behind the work</div>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-line border border-line rounded-[10px] overflow-hidden">
-            {creds.map((c) => (
-              <div key={c.n} className="bg-panel p-5 text-center sm:text-left">
-                <div className="font-display font-semibold text-[14.5px] text-gold mb-1.5">{c.n}</div>
-                <div className="text-[12px] text-inkDim leading-relaxed">{c.d}</div>
-              </div>
+      <section>
+        <Container className="py-14 md:py-20">
+          <Label>Services</Label>
+          <h2 className="max-w-[20ch]">Digital services that support your business.</h2>
+          <ul className="mt-10 border-t border-line-strong md:mt-14">
+            {services.map((service) => (
+              <li key={service.name} className="grid gap-3 border-b border-line-strong py-6 md:grid-cols-2 md:gap-12">
+                <h3 className="flex items-center gap-4">
+                  <span className="grid size-12 shrink-0 place-items-center rounded-lg bg-teal text-white">
+                    <ServiceIcon id={service.id} className="size-6" />
+                  </span>
+                  {service.name}
+                </h3>
+                <p className="max-w-[52ch] text-muted">{service.summary}</p>
+              </li>
             ))}
+          </ul>
+          <div className="mt-8">
+            <ArrowLink to="/services">View what each service includes</ArrowLink>
           </div>
-        </div>
+        </Container>
       </section>
-    </Layout>
-  );
+
+      <Technologies />
+      <Glossary />
+
+      <section className="bg-night text-white">
+        <Container className="grid items-center gap-12 py-14 md:py-20 lg:grid-cols-2 lg:gap-20">
+          <div>
+            <Label>Featured work</Label>
+            <h2 className="mb-5">Thembeka</h2>
+            <Badge dark>Demo prototype. Not a live money-transfer service.</Badge>
+            <p className="mb-8 mt-6 max-w-[42ch] text-xl">
+              An award-winning prototype exploring how people in South Africa can send money home with greater confidence.
+            </p>
+            <Award dark />
+            <div className="mt-8">
+              <ArrowLink to="/work/thembeka" light>
+                View project
+              </ArrowLink>
+            </div>
+          </div>
+          <div className="flex justify-center rounded-xl bg-night-raised px-6 py-12">
+            <PhoneScreen
+              src="/images/thembeka-scam-warning.webp"
+              alt="Thembeka flags a payment request as high risk and explains the warning signs"
+              className="w-full max-w-72"
+            />
+          </div>
+        </Container>
+      </section>
+
+      <section>
+        <Container className="grid gap-10 py-14 md:py-20 lg:grid-cols-[1fr_1.3fr] lg:gap-20">
+          <div>
+            <Label>Process</Label>
+            <h2 className="max-w-[16ch]">A structured process from consultation to launch.</h2>
+          </div>
+          <ol className="border-t border-line-strong">
+            {processSteps.map((step, index) => (
+              <li key={step.name} className="grid grid-cols-[2.75rem_1fr] gap-x-4 border-b border-line-strong py-6">
+                <span aria-hidden="true" className="relative grid size-11 place-items-center font-heading text-base font-bold text-white">
+                  <Cube className="absolute inset-0 size-11 text-teal dark:text-[#1f8074]" />
+                  <span className="relative">{index + 1}</span>
+                </span>
+                <div>
+                  <h3>{step.name}</h3>
+                  <p className="mt-1 max-w-[52ch] text-muted">{step.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </Container>
+      </section>
+
+      <section className="border-t border-line">
+        <Container className="grid items-center gap-10 py-14 md:grid-cols-[1.7fr_1fr] md:gap-16 md:py-20">
+          <div>
+            <Label>About</Label>
+            <h2 className="max-w-[30ch]">
+              Founded by Sijabulile Ncube, Cubed Digital Labs combines software engineering with practical experience in
+              financial services and credit risk.
+            </h2>
+            <div className="mt-6">
+              <ArrowLink to="/about">About us</ArrowLink>
+            </div>
+          </div>
+          <FounderPhoto className="max-w-xs md:justify-self-end" />
+        </Container>
+      </section>
+
+      <section className="border-t border-line">
+        <Container className="grid gap-8 py-14 md:py-18 lg:grid-cols-[1fr_1.3fr] lg:gap-20">
+          <div>
+            <Label>Innovation</Label>
+            <h2 className="max-w-[18ch] text-2xl!">Ideas for practical digital solutions.</h2>
+          </div>
+          <div>
+            <ul className="border-t border-line-strong">
+              {products.slice(0, 3).map((product) => (
+                <li key={product.name} className="flex flex-col items-start gap-3 border-b border-line-strong py-5 sm:flex-row sm:justify-between">
+                  <div>
+                    <h3 className="text-xl!">{product.name}</h3>
+                    <p className="text-muted">{product.purpose}</p>
+                  </div>
+                  <span className="shrink-0">
+                    <Badge>{product.stage}</Badge>
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-6">
+              <ArrowLink to="/innovation">Explore our product pipeline</ArrowLink>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      <section className="border-t border-line">
+        <Container className="grid gap-10 py-14 md:py-20 lg:grid-cols-[1fr_1.3fr] lg:gap-20">
+          <div>
+            <Label>FAQ</Label>
+            <h2 className="max-w-[14ch]">Frequently asked questions.</h2>
+          </div>
+          <Faq />
+        </Container>
+      </section>
+
+      <ClosingInvitation />
+    </>
+  )
 }

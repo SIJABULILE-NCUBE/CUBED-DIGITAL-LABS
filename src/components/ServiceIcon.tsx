@@ -1,52 +1,17 @@
-import type { CSSProperties } from "react";
+import type { ServiceId } from '../content/services'
 
-export default function ServiceIcon({ id, className, style }: { id: string; className?: string; style?: CSSProperties }) {
-  const common = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.6, className, style };
+const paths: Record<ServiceId, string> = {
+  website: 'M3 5h18v14H3zM3 9h18M6 7h.01M9 7h.01M7 13h5M7 16h8',
+  application: 'M7 2h10v20H7zM11 19h2M10 6h4M10 9.500h4M10 13h4',
+  dashboard: 'M4 20V11M9.3 20V5M14.7 20v-6M20 20V8',
+  automation: 'M5 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM19 14.500a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM5 21a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM7.5 6l9 5M7.5 18l9-5',
+  support: 'M12 3l8 3v6c0 5-3.5 8-8 9.500C7.5 20 4 17 4 12V6zM8.5 12l2.5 2.5 4.5-5',
+}
 
-  switch (id) {
-    case "full-stack":
-      return (
-        <svg {...common}>
-          <path d="M4 6h16v12H4z" />
-          <path d="M8 10l-2 2 2 2M16 10l2 2-2 2" />
-        </svg>
-      );
-    case "cloud":
-      return (
-        <svg {...common}>
-          <path d="M6 18a4 4 0 010-8 5 5 0 019.6-1.5A4.5 4.5 0 0118.5 18H6z" />
-        </svg>
-      );
-    case "ai":
-      return (
-        <svg {...common}>
-          <rect x="8" y="8" width="8" height="8" rx="1" />
-          <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
-        </svg>
-      );
-    case "staffing":
-      return (
-        <svg {...common}>
-          <circle cx="9" cy="8" r="3" />
-          <circle cx="17" cy="9" r="2.4" />
-          <path d="M3 20c0-3 3-5 6-5s6 2 6 5M14 15c2 0 5 1.4 5 5" />
-        </svg>
-      );
-    case "secure":
-      return (
-        <svg {...common}>
-          <path d="M12 2l7 3v6c0 5-3 8-7 11-4-3-7-6-7-11V5z" />
-        </svg>
-      );
-    case "ecommerce":
-      return (
-        <svg {...common}>
-          <path d="M4 5h2l2.2 9.5a1.5 1.5 0 001.5 1.2h7.4a1.5 1.5 0 001.5-1.2L20 8H7" />
-          <circle cx="10" cy="19" r="1.3" />
-          <circle cx="17.5" cy="19" r="1.3" />
-        </svg>
-      );
-    default:
-      return null;
-  }
+export default function ServiceIcon({ id, className = '' }: { id: ServiceId; className?: string }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className={`shrink-0 ${className}`}>
+      <path d={paths[id]} />
+    </svg>
+  )
 }
