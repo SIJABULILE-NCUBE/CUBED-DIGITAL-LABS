@@ -28,8 +28,8 @@ export default function About() {
           <div>
             <Label>Founder</Label>
             <h2>Sijabulile Ncube</h2>
-            <p className="mt-2 text-muted">Founder and Software Engineer</p>
-            <FounderPhoto className="mt-8 max-w-sm" />
+            <p className="mt-2 text-muted">Founder and Full-Stack Engineer</p>
+            <FounderPhoto className="mt-6 max-w-56" />
           </div>
           <div className="max-w-[62ch] space-y-5 lg:self-center">
             <p>
@@ -38,13 +38,9 @@ export default function About() {
               and pay close attention to detail.
             </p>
             <p>
-              As a full-stack software engineer with an Advanced Diploma in Financial Markets, she combines technical skills with
-              practical business understanding to develop solutions that address real needs.
-            </p>
-            <p>
-              Her project, the Thembeka app, won first place at the GAIC × Tether Advanced AI Foundations Bootcamp Demo Day on
-              14 November 2026. Thembeka is a demonstration prototype exploring how people in South Africa can send money home to
-              other African countries with greater confidence. It is not yet a live money-transfer service.
+              She is a full-stack engineer and holds a finance qualification. Her project, the Thembeka app, won first place at
+              the Gauteng AI Community (GAIC) × Tether Advanced AI Foundations Bootcamp Demo Day on 14 November 2026. Thembeka is
+              a demonstration prototype, not a live money-transfer service.
             </p>
             <ArrowLink to="/work/thembeka">Read the Thembeka case study</ArrowLink>
           </div>

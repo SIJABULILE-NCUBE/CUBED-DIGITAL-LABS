@@ -47,7 +47,7 @@ export function Badge({ children, dark = false }: { children: ReactNode; dark?: 
 export function Award({ dark = false }: { dark?: boolean }) {
   return (
     <p className={`border-l-2 border-copper pl-4 text-base ${dark ? 'text-white/85' : 'text-muted'}`}>
-      First place at the GAIC × Tether Advanced AI Foundations Bootcamp Demo Day,{' '}
+      First place at the Gauteng AI Community (GAIC) × Tether Advanced AI Foundations Bootcamp Demo Day,{' '}
       <span className="whitespace-nowrap">14 November 2026.</span>
     </p>
   )

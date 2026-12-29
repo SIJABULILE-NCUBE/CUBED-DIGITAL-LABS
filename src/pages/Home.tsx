@@ -41,27 +41,25 @@ export default function Home() {
       <Technologies />
       <Glossary />
 
-      <section className="bg-night text-white">
-        <Container className="grid items-center gap-12 py-14 md:py-20 lg:grid-cols-2 lg:gap-20">
+      <section className="border-t border-line">
+        <Container className="flex flex-col gap-8 py-12 md:flex-row md:items-center md:justify-between md:py-14">
           <div>
             <Label>Featured work</Label>
-            <h2 className="mb-5">Thembeka</h2>
-            <Badge dark>Demo prototype. Not a live money-transfer service.</Badge>
-            <p className="mb-8 mt-6 max-w-[42ch] text-xl">
+            <h2 className="mb-3 text-2xl!">Thembeka</h2>
+            <Badge>Demo prototype. Not a live money-transfer service.</Badge>
+            <p className="mb-4 mt-4 max-w-[56ch] text-muted">
               An award-winning prototype exploring how people in South Africa can send money home with greater confidence.
             </p>
-            <Award dark />
-            <div className="mt-8">
-              <ArrowLink to="/work/thembeka" light>
-                View project
-              </ArrowLink>
+            <Award />
+            <div className="mt-3">
+              <ArrowLink to="/work/thembeka">View project</ArrowLink>
             </div>
           </div>
-          <div className="flex justify-center rounded-xl bg-night-raised px-6 py-12">
+          <div className="flex h-56 w-full shrink-0 items-start justify-center overflow-hidden rounded-xl bg-panel pt-6 md:w-72">
             <PhoneScreen
               src="/images/thembeka-scam-warning.webp"
               alt="Thembeka flags a payment request as high risk and explains the warning signs"
-              className="w-full max-w-72"
+              className="w-40"
             />
           </div>
         </Container>
@@ -91,18 +89,18 @@ export default function Home() {
       </section>
 
       <section className="border-t border-line">
-        <Container className="grid items-center gap-10 py-14 md:grid-cols-[1.7fr_1fr] md:gap-16 md:py-20">
+        <Container className="flex flex-col gap-6 py-12 sm:flex-row sm:items-center sm:gap-10 md:py-14">
+          <FounderPhoto className="max-w-28 shrink-0 md:max-w-32" />
           <div>
             <Label>About</Label>
-            <h2 className="max-w-[30ch]">
+            <h2 className="max-w-[60ch] text-xl! font-medium! leading-relaxed! tracking-normal!">
               Founded by Sijabulile Ncube, Cubed Digital Labs combines software engineering with practical experience in
               financial services and credit risk.
             </h2>
-            <div className="mt-6">
+            <div className="mt-2">
               <ArrowLink to="/about">About us</ArrowLink>
             </div>
           </div>
-          <FounderPhoto className="max-w-xs md:justify-self-end" />
         </Container>
       </section>
 

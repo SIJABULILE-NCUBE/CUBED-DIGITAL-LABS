@@ -140,7 +140,7 @@ export default function Thembeka() {
             <h2 className="max-w-[16ch]">Created by our founder for Demo Day.</h2>
           </div>
           <p className="max-w-[62ch] text-muted">
-            Sijabulile Ncube created Thembeka for the GAIC × Tether Advanced AI Foundations Bootcamp, drawing on her
+            Sijabulile Ncube created Thembeka for the Gauteng AI Community (GAIC) × Tether Advanced AI Foundations Bootcamp, drawing on her
             experience of banking, fraud risk and customer identity checks.
           </p>
         </section>
