@@ -38,7 +38,7 @@ export default function About() {
               and pay close attention to detail.
             </p>
             <p>
-              She is a full-stack engineer and holds a finance qualification. Her project, the Thembeka app, won first place at
+              She is a full-stack engineer and also holds a finance qualification. Her project, the Thembeka app, won first place at
               the Gauteng AI Community (GAIC) × Tether Advanced AI Foundations Bootcamp Demo Day on 14 November 2026. Thembeka is
               a demonstration prototype, not a live money-transfer service.
             </p>
