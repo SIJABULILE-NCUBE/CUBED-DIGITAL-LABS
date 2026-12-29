@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { Cube } from '../components/Cubes'
 import DailyTip from '../components/DailyTip'
 import Faq from '../components/Faq'
@@ -5,7 +6,7 @@ import Glossary from '../components/Glossary'
 import Hero from '../components/Hero'
 import ServiceIcon from '../components/ServiceIcon'
 import Technologies from '../components/Technologies'
-import { ArrowLink, Award, Badge, ClosingInvitation, Container, FounderPhoto, Label, PhoneScreen } from '../components/ui'
+import { ArrowLink, Badge, ClosingInvitation, Container, FounderPhoto, Label, secondaryButton } from '../components/ui'
 import { products } from '../content/products'
 import { processSteps, services } from '../content/services'
 
@@ -41,31 +42,16 @@ export default function Home() {
       <Technologies />
       <Glossary />
 
+      {/* The Work page lists every project, so this button never needs changing. */}
       <section className="border-t border-line">
-        <Container className="flex flex-col gap-8 py-12 md:flex-row md:items-center md:justify-between md:py-14">
-          <div>
-            <Label>Featured work</Label>
-            <h2 className="mb-3 text-2xl!">Thembeka</h2>
-            <Badge>Demo prototype. Not a live money-transfer service.</Badge>
-            <p className="mb-4 mt-4 max-w-[56ch] text-muted">
-              An award-winning prototype exploring how people in South Africa can send money home with greater confidence.
-            </p>
-            <Award />
-            <div className="mt-3">
-              <ArrowLink to="/work/thembeka">View project</ArrowLink>
-            </div>
-          </div>
-          <div className="flex h-56 w-full shrink-0 items-start justify-center overflow-hidden rounded-xl bg-panel pt-6 md:w-72">
-            <PhoneScreen
-              src="/images/thembeka-scam-warning.webp"
-              alt="Thembeka flags a payment request as high risk and explains the warning signs"
-              className="w-40"
-            />
-          </div>
+        <Container className="flex justify-center py-12 md:py-14">
+          <Link to="/work" className={`${secondaryButton} w-full sm:w-auto`}>
+            View our featured work
+          </Link>
         </Container>
       </section>
 
-      <section>
+      <section className="border-t border-line">
         <Container className="grid gap-10 py-14 md:py-20 lg:grid-cols-[1fr_1.3fr] lg:gap-20">
           <div>
             <Label>Process</Label>
